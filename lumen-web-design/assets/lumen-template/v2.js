@@ -27,7 +27,7 @@
   const pick = (a) => a[Math.floor(rnd() * a.length)];
   const CUST = ['上海禾木文化传媒有限公司', '杭州云栖网络科技有限公司', '深圳拓界智能硬件有限公司', '北京知行教育咨询有限公司', '成都蜀锦餐饮管理有限公司', '苏州澄湖供应链管理有限公司', '广州南岭国际贸易有限公司', '南京紫金医疗器械有限公司', '武汉江城物流有限公司', '厦门鹭岛咖啡有限公司', '青岛海岸食品有限公司', '西安长安文旅发展有限公司', '宁波甬港进出口有限公司', '重庆山城餐饮连锁有限公司', '长沙星沙传媒有限公司', '合肥科大讯达信息技术有限公司', '无锡太湖精密机械有限公司', '福州闽江茶业有限公司', '佛山顺德家电科技有限公司', '东莞松山湖电子有限公司', '珠海横琴设计有限公司', '温州瓯江鞋业有限公司'];
   const CHAN = ['官网', '微信小程序', '天猫', '京东', '线下门店'];
-  const STATUSES = ['已完成', '处理中', '待付款', '已退款'];
+  const STATUSES = ['已完成', '处理中', '已发货', '待付款', '已退款']; // v4a: 已发货 (set from the row menu)
   const pad2 = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const ids = new Set();
@@ -168,7 +168,7 @@
 
   /* ---------- sidebar with sliding indicator ---------- */
   const ind = $('.side__ind'), links = $$('#side a');
-  const SEC_LINK = { overview: 'overview', orders: 'orders', activity: 'activity', board: 'calendar', calendar: 'calendar', files: 'files' };
+  const SEC_LINK = { overview: 'overview', orders: 'orders', activity: 'activity', board: 'calendar', calendar: 'calendar', files: 'files', settings: 'settings', recap: 'recap', changelog: 'changelog' };
   let current = links[0], navLock = 0;
   function moveInd(a) {
     current = a;
@@ -181,8 +181,9 @@
     const a = links.find((l) => l.dataset.sec === SEC_LINK[id]);
     if (a) moveInd(a);
     $('#crumbNow').textContent = sec.dataset.crumb;
-    navLock = Date.now() + 900;
-    sec.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
+    navLock = Date.now() + 1100;
+    // v5f: Lenis takes the jump when it runs (Lumen.smoothTo returns true)
+    if (!(window.Lumen && Lumen.smoothTo && Lumen.smoothTo(sec))) sec.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth', block: 'start' });
   }
   links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); go(a.dataset.sec); history.replaceState(null, '', '#' + a.dataset.sec); }));
   const io = new IntersectionObserver((ents) => {
@@ -432,6 +433,7 @@
     const s = S.q.trim().toLowerCase();
     if (s) r = r.filter((o) => `${o.id} ${o.cust} ${o.chan} ${o.status}`.toLowerCase().includes(s));
     if (S.from) r = r.filter((o) => o.date >= S.from && o.date <= S.to);
+    if (window.Lumen && Lumen.rowFilter) r = r.filter(Lumen.rowFilter); // v4c: 客户 multi-select
     const faceted = r;
     if (S.status.size) r = r.filter((o) => S.status.has(o.status));
     if (S.sort.dir) {
@@ -471,9 +473,12 @@
       c0.append(cb);
       const cust = h('span', 'trunc', o.cust); cust.dataset.tipTrunc = '';
       const badge = h('span', 'badge', o.status); badge.dataset.s = o.status;
-      const act = h('td', 'c-act'), del = h('button', 'icon-btn');
-      del.type = 'button'; del.dataset.del = o.id; del.dataset.tip = '删除订单'; del.dataset.tipSide = 'left';
-      del.setAttribute('aria-label', '删除订单 ' + o.id); del.append(svgEl(ICONS.trash)); act.append(del);
+      // v4a: the row's "⋯" DropdownMenu trigger (menu lives in v4a.js; 删除 is one of its items)
+      const act = h('td', 'c-act'), del = h('button', 'icon-btn row-more');
+      del.type = 'button'; del.dataset.rowmenu = o.id;
+      del.setAttribute('aria-haspopup', 'menu'); del.setAttribute('aria-expanded', 'false');
+      del.setAttribute('aria-label', '订单 ' + o.id + ' 的操作');
+      del.append(svgEl('<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="12.5" cy="8" r="1.25"/></svg>')); act.append(del);
       tr.append(c0, cell('id', '订单号', 'mono', o.id), cell('cust', '客户', 'c-cust', cust), cell('amt', '金额', 'c-num mono', money(o.amt)), cell('status', '状态', '', badge), cell('date', '日期', 'mono', o.date), cell('chan', '渠道', '', o.chan), act);
       tbody.append(tr);
     });
@@ -662,6 +667,7 @@
     { g: '跳转', label: '今日任务', kw: 'renwu tasks board', icon: 'go', run: () => go('board') },
     { g: '跳转', label: '日程', kw: 'richeng calendar', icon: 'go', run: () => go('calendar') },
     { g: '跳转', label: '文件', kw: 'wenjian files', icon: 'go', run: () => go('files') },
+    { g: '跳转', label: '年度回顾', kw: 'niandu huigu recap year review 2026', icon: 'go', run: () => go('recap') },
     { g: '操作', label: root.dataset.mode === 'dark' ? '切换到浅色模式' : '切换到深色模式', kw: 'mode theme dark light waiguan', icon: 'act', delay: 220, run: () => toggleMode() },
     { g: '操作', label: '新建订单', kw: 'xinjian new order create', icon: 'act', run: openOrder },
     { g: '操作', label: '导出当前筛选的订单', kw: 'daochu export csv', icon: 'act', run: () => exportRows(view().r.length) },
@@ -804,6 +810,13 @@
     $, $$, h, svgEl, ICONS, RM, MOBILE, clamp, raf2, fmtInt, money, wait,
     toast, place, hideTip, flow, openDialog, closeDialog, go, RUN, setDates,
     orders: () => ORDERS, onDatesCleared: null, deleteSelected, tbl, tbody,
+    // v4a hooks: delete with the undo toast, and re-render the table after a row's status changes
+    deleteRows, STATUSES, rerender: (kind) => { why = kind || null; render(); },
+    // v4c: an outside filter changed (客户) — back to page 1 with the FLIP filter animation
+    refilter: () => { S.page = 0; why = { kind: 'filter' }; render(); },
+    // v4e: the validated 新建订单 form inserts its order at the top (page 1, enters like an undo with the accent wash)
+    addOrder: (o) => { o.id = o.id || mkId(new Date(2025, 5, 18)); ORDERS.unshift(o); S.page = 0; why = { kind: 'undo', ids: [o.id] }; render(); return o; },
+    clearFilters: () => clearFilters(),
   };
   const h0 = location.hash.slice(1);
   if (SEC_LINK[h0]) { const a = links.find((l) => l.dataset.sec === SEC_LINK[h0]); if (a) moveInd(a); }

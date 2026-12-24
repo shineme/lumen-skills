@@ -1,0 +1,141 @@
+/* Lumen v4 — phase C (SPEC_V4.md 6–7): resizable split view in 订单 and the 客户 multi-select.
+   JS is v4c.js. Tokens from v2.css / motion-v2.css; panels reuse v4b's drawer classes (.v4d__sec, __tl, __items, __cust). */
+[hidden] { display: none !important; }
+
+/* =====================================================================
+   6. resizable panels — table left, quick-preview right
+   ===================================================================== */
+@property --v4c-l { syntax: "<number>"; inherits: true; initial-value: 60; }
+.v4c-split {
+  --v4c-l: 60;
+  display: grid; align-items: start;
+  grid-template-columns: minmax(0, calc((100% - 16px) * var(--v4c-l) / 100)) 16px minmax(0, 1fr);
+}
+/* snap (collapse, expand, double-click reset): 200ms */
+.v4c-split.is-snap { transition: --v4c-l 200ms var(--ease-out); }
+.v4c-pane { min-width: 0; }
+.v4c-pane--r { max-height: 620px; overflow: auto; overscroll-behavior: contain; border-radius: var(--r-p); transition: opacity 180ms var(--ease-out), visibility 0s; }
+.v4c-split.is-collapsed .v4c-pane--r { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 120ms var(--ease-out), visibility 0s linear 200ms; }
+
+/* separator: 1px line, 8px hit area, accent on hover / drag / focus */
+.v4c-sep { position: relative; justify-self: center; align-self: stretch; width: 8px; cursor: col-resize; touch-action: none; outline: 0; }
+.v4c-sep::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; margin-left: -.5px; background: var(--line); transition: background var(--d1) var(--ease-out), transform var(--d1) var(--ease-out); }
+.v4c-sep__grip { position: absolute; top: 50%; left: 50%; width: 6px; height: 28px; margin: -14px 0 0 -3px; border-radius: 3px; background: var(--surface); border: 1px solid var(--line-strong); transition: border-color var(--d1) var(--ease-out); }
+.v4c-split.is-drag .v4c-sep::before, .v4c-sep:focus-visible::before { background: var(--accent); transform: scaleX(2); }
+.v4c-split.is-drag .v4c-sep__grip, .v4c-sep:focus-visible .v4c-sep__grip { border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .v4c-sep:hover::before { background: var(--accent); transform: scaleX(2); transition-delay: 80ms; }
+  .v4c-sep:hover .v4c-sep__grip { border-color: var(--accent); transition-delay: 80ms; }
+}
+html.v4c-resizing, html.v4c-resizing * { cursor: col-resize !important; user-select: none !important; }
+
+/* the previewed row */
+#rows tr.v4c-cur { background: var(--subtle); }
+#rows tr.v4c-cur[aria-selected="true"] { background: var(--accent-soft); }
+#rows tr.v4c-cur > td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+#rows tr[data-row]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* quick-preview card */
+.v4c-prev { min-height: 100%; border: 1px solid var(--line); border-radius: var(--r-p); background: var(--surface); }
+.v4c-prev__head { padding: 16px 16px 12px; }
+.v4c-prev__head .eyebrow { margin: 0 0 2px; }
+.v4c-prev__id { margin: 0; font: 500 16px/24px var(--mono); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.v4c-prev__acts { display: flex; align-items: center; gap: 8px; padding: 0 16px 16px; border-bottom: 1px solid var(--line); }
+.v4c-prev__acts .btn--primary { flex: 1; justify-content: center; }
+.v4c-prev__body { padding: 0 16px; }
+.v4c-prev .v4d__sec { padding: 16px 0; }
+.v4c-prev .v4d__cust { grid-template-columns: 64px minmax(0, 1fr); margin: 0; }
+.v4c-prev__more { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.v4c-prev__empty { display: grid; gap: 4px; place-content: center; min-height: 240px; padding: 32px 16px; text-align: center; color: var(--ink-2); font-size: 13px; }
+.v4c-prev__empty b { color: var(--ink); font-weight: 500; }
+
+/* below 960px: stack, no separator */
+@media (max-width: 959.98px) {
+  .v4c-split { display: block; }
+  .v4c-sep { display: none; }
+  .v4c-pane--r { margin-top: 16px; max-height: none; overflow: visible; }
+  .v4c-split.is-collapsed .v4c-pane--r { opacity: 1; visibility: visible; pointer-events: auto; }
+}
+@media (max-width: 760px) {
+  #rows tr.v4c-cur { border-color: var(--accent); }
+  #rows tr.v4c-cur > td:first-child { box-shadow: none; }
+  .v4c-prev__acts .icon-btn { flex: none; }
+}
+
+/* =====================================================================
+   7. 客户 multi-select (React Select)
+   ===================================================================== */
+.v4c-cs { position: relative; flex: 1 1 260px; min-width: 220px; max-width: 460px; }
+.v4c-cs__ctl {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 32px; padding: 3px 3px 3px 10px;
+  border: 1px solid var(--line); border-radius: var(--r-c); background: var(--surface); color: var(--ink-2); cursor: text;
+  transition: border-color var(--d1) var(--ease-out), box-shadow var(--d1) var(--ease-out);
+}
+.v4c-cs__ctl:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+@media (hover: hover) and (pointer: fine) { .v4c-cs__ctl:not(:focus-within):hover { border-color: var(--line-strong); } }
+.v4c-cs__ic { display: grid; place-items: center; width: 16px; height: 24px; margin-right: 4px; flex: none; }
+.v4c-cs__ic svg { width: 16px; height: 16px; }
+.v4c-cs__chips { display: contents; list-style: none; }
+.v4c-cs input { flex: 1 1 64px; min-width: 64px; height: 24px; padding: 0; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; }
+.v4c-cs input::placeholder { color: var(--ink-3); }
+.v4c-cs__tail { display: flex; align-items: center; gap: 2px; margin-left: auto; flex: none; }
+.v4c-cs__tail .spin { width: 14px; height: 14px; margin: 0 5px; }
+.v4c-cs__clear, .v4c-cs__chev { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; color: var(--ink-2); }
+.v4c-cs__clear svg, .v4c-cs__chev svg { width: 14px; height: 14px; }
+.v4c-cs__chev svg { transition: transform var(--d2) var(--ease-out); }
+.v4c-cs.is-open .v4c-cs__chev svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .v4c-cs__clear:hover, .v4c-cs__chev:hover { background: var(--subtle); color: var(--ink); }
+  .v4c-chip__x:hover { background: var(--line); color: var(--ink); }
+  .v4c-opt:hover { background: var(--subtle); }
+}
+
+/* chips: enter scale .96 → 1, removal collapses width */
+.v4c-chip { display: inline-flex; align-items: center; flex: none; max-width: 200px; height: 24px; padding-left: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--subtle); color: var(--ink); font-size: 12px; line-height: 16px; white-space: nowrap; transform-origin: left center; }
+.v4c-chip--kw { border-style: dashed; }
+.v4c-chip.is-leaving { overflow: hidden; pointer-events: none; }
+.v4c-chip__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.v4c-chip__x { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 3px; color: var(--ink-2); transition: background var(--d1) var(--ease-out), color var(--d1) var(--ease-out); }
+.v4c-chip__x svg { width: 12px; height: 12px; }
+
+/* menu: closed is visibility:hidden + pointer-events:none */
+.v4c-cs__menu {
+  position: fixed; left: 0; top: 0; z-index: 60; max-height: 288px; overflow: auto; overscroll-behavior: contain; padding: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-p); box-shadow: var(--shadow);
+  opacity: 0; transform: scale(.96); transform-origin: top center; visibility: hidden; pointer-events: none;
+  transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out), visibility 0s linear 120ms;
+}
+.v4c-cs__menu.is-open { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s; }
+.v4c-opt { display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 6px 10px; border-radius: var(--r-c); font-size: 13px; line-height: 20px; cursor: pointer; transition: background var(--d1) var(--ease-out); }
+.v4c-opt[data-active] { background: var(--subtle); }
+.v4c-opt__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v4c-opt mark { background: none; color: var(--accent); font-weight: 500; }
+.v4c-opt .n { margin-left: auto; flex: none; font: 400 12px/16px var(--mono); color: var(--ink-2); }
+.v4c-opt__ic { display: grid; place-items: center; width: 16px; height: 16px; flex: none; color: var(--ink-2); }
+.v4c-opt__ic svg { width: 14px; height: 14px; }
+.v4c-opt--new small { margin-left: auto; flex: none; font-size: 12px; color: var(--ink-2); }
+.v4c-cs__status { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; font-size: 13px; color: var(--ink-2); }
+.v4c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* phones: 44px touch targets */
+@media (max-width: 760px) {
+  .v4c-cs { flex-basis: 100%; max-width: none; min-width: 0; }
+  .v4c-cs__ctl { min-height: 44px; padding: 3px 0 3px 12px; }
+  .v4c-cs input { height: 36px; font-size: 16px; }
+  .v4c-cs__ic { height: 36px; }
+  .v4c-chip { height: 36px; max-width: 100%; font-size: 13px; padding-left: 10px; }
+  .v4c-chip__x { width: 32px; height: 32px; }
+  .v4c-chip__x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  .v4c-cs__clear, .v4c-cs__chev { width: 44px; height: 44px; }
+  .v4c-opt, .v4c-cs__status { min-height: 44px; }
+}
+
+/* ---------- reduced motion: opacity only, ≤120ms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v4c-split.is-snap { transition: none; }
+  .v4c-pane--r, .v4c-split.is-collapsed .v4c-pane--r { transition: opacity 100ms linear, visibility 0s; }
+  .v4c-sep::before { transform: none !important; }
+  .v4c-cs__menu, .v4c-cs__menu.is-open { transform: none; transition: opacity 100ms linear, visibility 0s linear 100ms; }
+  .v4c-cs__menu.is-open { transition-delay: 0s; }
+  .v4c-cs__chev svg { transition: none; }
+}

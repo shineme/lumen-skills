@@ -1,0 +1,99 @@
+/* Lumen v5 — phase F (SPEC_V5.md 1–2): Lenis smooth scroll + the GSAP 「2026 年度回顾」 scroll story.
+   Loaded after vendor/lenis.css. Lumen tokens only. The pinned layout applies only while v5f.js
+   sets .is-pin on #recap (desktop, motion allowed, GSAP present); otherwise the chapters stack. */
+
+/* ---------- 1. Lenis ---------- */
+html.lenis { scroll-behavior: auto; }
+/* Lenis blocks wheel/touch itself while stopped; keep the scrollbar so the page doesn't shift sideways.
+   The drawer's own lock (html.v4b-lock) still wins. */
+html.lenis.lenis-stopped:not(.lenis-autoToggle):not(.v4b-lock) { overflow: visible; }
+
+/* ---------- 2. 年度回顾 ---------- */
+.v5f { --v5f-h: clamp(440px, calc(100vh - var(--top) - 48px), 640px); }
+.v5f-demo { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--ink-2); vertical-align: middle; }
+.v5f-hl { max-width: 22em; font-size: 32px; line-height: 40px; letter-spacing: -.03em; }
+.v5f-hl__n { color: var(--accent); font-variant-numeric: tabular-nums; }
+.v5f-hl .v5f-line { padding-bottom: .06em; } /* room for descenders inside the line mask */
+.v5f-foot { margin-top: 12px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+
+.v5f-stage { border: 1px solid var(--line); padding: 24px; }
+.v5f-left { position: relative; }
+.v5f-rail { display: none; }
+
+/* chapters, stacked (mobile, reduced motion, no GSAP) */
+.v5f-chs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.v5f-ch { min-width: 0; padding: 16px; border-radius: var(--r-p); background: var(--subtle); }
+.v5f-ch__n { font-size: 12px; line-height: 16px; color: var(--ink-2); }
+/* screen-reader copy of the final figure (the visible number counts); hidden without clipping */
+.v5f-ch__fig { position: relative; }
+.v5f-sr { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; user-select: none; -webkit-user-select: none; white-space: nowrap; }
+.v5f-ch__t { margin-top: 8px; font-size: 16px; line-height: 24px; }
+.v5f-ch__t span { display: inline-block; }
+.v5f-ch__fig { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; white-space: nowrap; }
+.v5f-num { font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
+.v5f-ch__u { font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.v5f-ch__d { margin-top: 4px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.v5f-up { color: var(--ok-text); }
+
+/* month tiles: the stacked layout shows the ranked list */
+.v5f-right { margin-top: 20px; display: flex; flex-direction: column; min-width: 0; }
+.v5f-months__h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.v5f-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 26px; gap: 4px; }
+.v5f-tile { display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; grid-template-areas: "m bar v"; align-items: center; gap: 10px; min-width: 0; padding: 0 10px; border-radius: var(--r-c); background: var(--subtle); font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.v5f-tile__m { grid-area: m; white-space: nowrap; }
+.v5f-tile__v { grid-area: v; text-align: right; color: var(--ink); font-size: 13px; }
+.v5f-tile__bar { grid-area: bar; display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.v5f-tile__bar i { display: block; height: 100%; width: calc(var(--w, 0) * 100%); border-radius: inherit; background: var(--ink-3); }
+.v5f-tile.is-top .v5f-tile__bar i { background: var(--accent); }
+.v5f-tile.is-top .v5f-tile__m { color: var(--ink); }
+
+/* ---------- pinned (desktop) ---------- */
+.v5f.is-pin .v5f-story { height: calc(var(--v5f-h) + 250vh); }
+.v5f.is-pin .v5f-stage {
+  position: sticky; top: calc(var(--top) + 24px); height: var(--v5f-h);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; padding: 32px;
+}
+.v5f.is-pin .v5f-rail { display: block; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.v5f-rail__fill { display: block; height: 100%; background: var(--ink); transform-origin: 50% 0; transform: scaleY(0); }
+.v5f.is-pin .v5f-chs { display: block; position: relative; height: 100%; margin-left: 28px; }
+.v5f.is-pin .v5f-ch {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0; background: none;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 300ms var(--ease-out), transform 400ms var(--ease-out), visibility 0s linear 300ms;
+}
+.v5f.is-pin .v5f-ch.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.v5f.is-pin .v5f-ch__t { margin-top: 12px; font-size: 20px; line-height: 28px; }
+.v5f.is-pin .v5f-num { font-size: 64px; line-height: 72px; }
+.v5f.is-pin .v5f-ch__u { font-size: 20px; line-height: 28px; }
+.v5f.is-pin .v5f-ch__d { font-size: 14px; }
+.v5f.is-pin .v5f-right { margin-top: 0; min-height: 0; }
+.v5f.is-pin .v5f-months { flex: 1; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; }
+.v5f.is-pin .v5f-tile { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "m" "v" "bar"; align-items: stretch; gap: 6px; padding: 12px; border-radius: var(--r-p); }
+.v5f.is-pin .v5f-tile__v { align-self: end; text-align: left; font-size: 20px; line-height: 28px; }
+.v5f.is-pin .v5f-tile__bar { height: 4px; border-radius: 2px; }
+/* the Flip moment: 营收 re-lays the tiles out as a ranked bar list */
+.v5f.is-pin .v5f-months.is-rank { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(12, minmax(0, 1fr)); gap: 4px; }
+.v5f.is-pin .is-rank .v5f-tile { grid-template-columns: 44px minmax(0, 1fr) 40px; grid-template-rows: minmax(0, 1fr); grid-template-areas: "m bar v"; align-items: center; gap: 10px; padding: 0 10px; border-radius: var(--r-c); }
+.v5f.is-pin .is-rank .v5f-tile__v { align-self: center; text-align: right; font-size: 13px; line-height: 16px; }
+.v5f.is-pin .is-rank .v5f-tile__bar { height: 6px; border-radius: 3px; }
+
+/* ---------- reveal fallback (IntersectionObserver) ---------- */
+.v5f.is-io .v5f-rv { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); }
+.v5f.is-io .v5f-rv.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .v5f-hl { font-size: 24px; line-height: 32px; }
+  .v5f-stage { padding: 16px; }
+  .v5f-num { font-size: 28px; line-height: 36px; }
+}
+@media (max-width: 480px) {
+  .v5f-chs { grid-template-columns: minmax(0, 1fr); }
+}
+/* eight tabs in the phone tab bar */
+@media (max-width: 420px) {
+  .side a { min-width: 0; font-size: 12px; letter-spacing: -.02em; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v5f.is-io .v5f-rv { transform: none; transition: opacity 120ms linear; }
+  .v5f-ch, .v5f-tile { transition: none; }
+}

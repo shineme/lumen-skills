@@ -16,3 +16,13 @@
 - [ ] reduced-motion 分支逐项存在；循环动画离屏/隐藏标签页暂停。
 - [ ] 演示数据在交付说明里标注为占位。
 - [ ] 按 `award-ui-qa` 八维打分，有差距继续改。
+
+## v4/v5 迭代中踩过的坑（必查）
+- [ ] 页面若跑在沙盒 iframe（无 allow-same-origin），`localStorage` 会抛错：一律 try/catch 并回退到内存。
+- [ ] 被 transform 缩放的容器（浮层 .96 入场、卡片倾斜）里的按钮，实测尺寸会小于设定值：手机端设 46–48px 而不是 44px。
+- [ ] 局部组件的按钮样式要限定在组件作用域内（`#flow button`），否则全局 button 规则会覆盖，导致按钮只有 20px 高。
+- [ ] 读屏专用文本用标准 sr-only：`position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap`，不要用 opacity:0。
+- [ ] canvas 不要设 `min-height` + 固定宽高比，会在 375px 撑出横向滚动；宽度 100%，高度用 clamp。
+- [ ] 次级文字在深色模式用 `--ink-2`，`--ink-3` 只能做占位/禁用（实测 3.17:1 不达标）。
+- [ ] 多个手势叠在同一卡片上（倾斜、长按拖拽、图表划动）时，内层交互期间暂停外层。
+- [ ] 大功能拆小步构建：一次只做 1–2 个组件，单次改动过大会撞构建上限导致零产出。

@@ -26,3 +26,24 @@
 19. **空间展开**：卡片原位 FLIP 成大面板 450ms；周围模块 scale .96 + opacity .4；背景压暗 + 4px 模糊；内部逐层出现（标题→子卡一行 4 个 30ms stagger→底部操作）；原路收回。 → `v3b.js`
 20. **一键聚合**：所有模块 FLIP 向中心缩到 .55，叠成 3D 堆（第 i 层 translateZ(-18i px) rotateX(8°) translateY(-6i px)，perspective 1200），外→内 25ms stagger 共 600ms；再点 spring 散开；堆叠期间禁用拖拽/翻转/展开并加 `inert`。 → `v3d.js`
 21. **光波**：主卡每 7s 一道斜向柔光扫过；点击模块处圆环涟漪 scale .2→2.2、opacity .25→0、700ms。 → `v3a.js`
+
+## v4 · 应用组件（10 个，2026-12-24 追加）
+22. **下拉菜单（Radix DropdownMenu）** 行尾「⋯」：查看详情 / 复制 / 标记为 ▸ 子菜单 / 分隔 / 删除（危险色）。从触发点一侧 160ms scale .96→1 + 淡入，退 110ms；Enter/Space/↓ 打开，↑↓ 漫游焦点，→ 开子菜单 ← 关，首字母/拼音首字母 typeahead，Esc 关闭并还焦点；子菜单用"安全三角"容错斜向移动；flip/shift 防出界。状态变更时徽章旧值上滑出、新值滑入。 → `v4a.js`
+23. **标签页 + 折叠面板（Radix Tabs / Accordion）** 下划线指示器 250ms ease-in-out 滑动，←→ 自动激活；折叠面板用 `grid-template-rows: 0fr→1fr` 250ms + 箭头旋转，一次只开一个。 → `v4a.js`
+24. **开关 + 列表选择（Headless UI Switch / Listbox）** 拇指 200ms 滑动，按住时宽 +4px 拉伸；开关视觉 36×20、触控区 44×44；Listbox 选中打勾、键盘 + typeahead、`aria-activedescendant`。开关必须真改东西（例：紧凑模式行高 44→36）。 → `v4a.js`
+25. **抽屉（Vaul）** 手机底部弹出（吸附 50% / 92%），桌面右侧；背景缩到 .96 + 上圆角 + 压暗（iOS sheet 感）；把手拖拽，速度 >0.4px/ms 或超 30% 关闭，反向拖动橡皮筋阻尼；桌面鼠标只能从头部拖（正文可选字）；400ms 抽屉曲线，退 260ms；焦点锁定、滚动锁定、⌘K 先关抽屉。 → `v4b.js`
+26. **轻提示（react-hot-toast）** 顶部居中胶囊，仅用于小确认（已复制、已保存）；从上方 spring 落下，图标描绘（✓/✕/promise 转圈），2s 自动关，悬停暂停，最多 3 条。**规则：可撤销/重要事件用 sonner（右下），小确认用 hot pill（顶部）。** → `v4b.js`（`Lumen.hot`）
+27. **可拖拽分栏（react-resizable-panels）** 1px 分隔线 + 8px 热区，悬停/拖动/聚焦变强调色；30%–75%，拖过下限 200ms 吸附收起，双击复位 60/40；`role=separator` + `aria-valuenow`，←→（Shift 大步）/Home/End/Enter；<960px 堆叠隐藏分隔线；尺寸存内存（沙盒 iframe 里 localStorage 会抛错，必须 try/catch 回退）。 → `v4c.js`
+28. **多选下拉（React Select）** 搜索高亮命中、标签 chip（入场 .96→1）、300ms 模拟异步加载转圈、↑↓ Enter、Backspace 删最后一个、全部清除 ×、无匹配时「创建「xxx」」；和其他筛选叠加并走表格 FLIP 动画。 → `v4c.js`
+29. **图表交互（Recharts）** 十字准线 + 活动点 + 提示框在数据点间滑行（transform 120ms）；图例 chip 切换系列，线淡出、Y 轴 300ms 平滑重缩放，不允许全部隐藏（最后一个抖一下）；图表可聚焦，←→/Home/End 逐点；悬停图表时暂停卡片倾斜/拖拽避免打架。环图：扇区从顶部扫开，悬停外移 4px，中心数字用数字滚动。 → `v4d.js`
+30. **卡片堆轮播（Swiper cards effect）** 拖走顶卡（>30% 宽或快速甩动），下一张从后方 ±4°、.94→1 升起；循环；分页「2 / 6」；按钮 + ←→。与 embla 普通轮播分开使用。 → `v4d.js`
+31. **表单校验（React Hook Form）** 模式 onTouched → onChange；金额失焦格式化 ¥12,800.00；错误信息 150ms 下滑；提交时所有错误字段抖一次（3×4px/300ms）并聚焦第一个；按钮转圈 → 打勾；成功后新行插到表格顶部带高亮；若被当前筛选隐藏，toast 提供「显示」清除筛选。 → `v4e.js`
+32. **Markdown 渲染（React Markdown）** 标题/列表/行内代码/代码块（简单高亮 + 复制按钮走 hot pill）/表格/引用；正文 68ch、16/28；右侧粘性目录 + 滚动高亮；<960px 隐藏目录。 → `v4e.js`
+
+## v5 · 动效引擎（8 个，2026-12-24 追加；dnd-kit、sonner 见 6、1）
+33. **Lenis 平滑滚动** lerp .1，仅滚轮（触屏原生）；接 GSAP ticker 与 `ScrollTrigger.update`；锚点跳转 `lenis.scrollTo` 1.0s expo 缓动；弹窗/抽屉/⌘K/空间展开时 `lenis.stop()`，关闭后 `start()`；内部滚动区加 `data-lenis-prevent`；reduced-motion 关闭。 → `v5f.js`
+34. **GSAP 滚动叙事** SplitText 拆字遮罩揭示（yPercent 100→0，stagger .02，expo.out）；钉住面板约 250vh、scrub .6，4 个章节交叉淡入，大数字随进度计数，左侧细进度轨填充，章节标题 clip-path 滑入；Flip：12 个月份块在进入「营收」章节时重排成排行条（0.7s power3.inOut，stagger .02）。页面背景可能被抽屉缩放时，用 CSS sticky + ScrollTrigger 读进度代替 `pin`。手机不钉住，逐章入场。只用于稀有的叙事区块。 → `v5f.js`
+35. **anime.js** ① 网格涟漪：点格子后 `stagger(…, {grid, from})` 从该格扩散 scale 1→.6→1，约 700ms；整格作为一个触控目标按坐标取格。② 完成庆祝：拖入「完成」时 8 粒小粒子 + SVG 勾描绘，≤600ms，不撒彩带。③ Logo 线条描绘 900ms，每会话首次加载一次。 → `v5g.js`
+36. **Magic UI 配方（克制版）** Animated Beam：中心节点 + 5 个集成节点，曲线上一道柔和强调色脉冲 3s 循环错峰；Marquee：40s 慢速滚动、边缘 mask 渐隐、悬停暂停；Animated List：每 4s 顶部弹入新事件、最多 5 条、悬停/聚焦暂停，提供「暂停/继续」按钮；Shimmer：只给唯一主按钮，每 6s 一次。全部离屏/隐藏标签/reduced-motion 暂停。不用彩虹、霓虹。 → `v5g.js`
+37. **Remotion 思路（逐帧确定性视频）** `render(frame)` 纯函数，30fps × 240 帧；`spring({frame, fps, damping:12, mass:.5})` + `interpolate()`；控件：播放/暂停、拖动条 + 「frame N / 240」、循环、0.5×/1×/2×、Space、←→ 逐帧、J/K/L；每次绘制读 CSS 变量适配深色；导出需要 Remotion 渲染服务器（如实提示）。React 项目直接用 `remotion` + `@remotion/player`。 → `v5h1.js`
+38. **Motion Canvas 思路（生成器驱动场景）** 小型运行器：`yield* tween(dur, fn)`、`waitFor`、`all`，固定 1/60s 步进，跳转时从头重放保证确定性；场景：节点流程 + 令牌沿线移动 + 节点点亮 + 分支；播放/重播、分阶段步进按钮、时间轴；DPR 清晰、resize 重绘、离屏暂停。 → `v5h2.js`

@@ -1,0 +1,152 @@
+/* Lumen v4 — phase A (SPEC_V4.md 1–3): Radix DropdownMenu on order rows, Radix Tabs + Accordion and
+   Headless UI Switch + Listbox in 设置. JS is v4a.js. Tokens from v2.css / motion-v2.css / v3.css only;
+   only transform and opacity move (grid-template-rows for the accordion, per MOTION law 3). */
+[hidden] { display: none !important; }
+
+/* ---------- sidebar: 设置 is now a section link, pinned to the foot on desktop ---------- */
+@media (min-width: 761px) { .side a[data-sec="settings"] { margin-top: auto; } }
+
+/* ---------- order rows: ⋯ trigger, new status, compact mode ---------- */
+.grid .row-more[aria-expanded="true"] { background: var(--subtle); color: var(--ink); }
+.badge[data-s="已发货"]::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.grid td.v4-roll { position: relative; }
+.badge.v4-ghost { position: absolute; pointer-events: none; }
+html.v4-compact .grid tbody td { height: 36px; }
+html.v4-compact .grid thead th { height: 36px; }
+@media (max-width: 760px) {
+  html.v4-compact .grid tbody tr { padding-top: 8px; padding-bottom: 8px; margin-bottom: 6px; }
+  html.v4-compact .grid tbody td { height: auto; padding: 1px 0; }
+}
+
+/* ---------- floating layers (menu, submenu, listbox): scale from the trigger side ---------- */
+.v4-pop {
+  position: fixed; left: 0; top: 0; z-index: 62; min-width: 188px; padding: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-p);
+  box-shadow: var(--glass-hi, none), var(--shadow);
+  opacity: 0; transform: scale(.96); visibility: hidden; pointer-events: none; outline: 0;
+  transition: opacity 110ms var(--ease-out), transform 110ms var(--ease-out), visibility 0s linear 110ms;
+}
+.v4-pop.is-open {
+  opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), visibility 0s;
+}
+.v4-pop.is-instant, .v4-pop.is-instant.is-open { transition: none; }  /* keyboard-opened: MOTION law 1 */
+
+/* DropdownMenu */
+.v4m__it {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 10px 0 8px;
+  border-radius: var(--r-c); font-size: 13px; color: var(--ink); text-align: left; outline: 0; cursor: default;
+  transition: background var(--d1) var(--ease-out);
+}
+.v4m__it svg { width: 14px; height: 14px; flex: none; color: var(--ink-2); }
+.v4m__it:focus, .v4m__it[data-open] { background: var(--subtle); }
+.v4m__it .v4m__chev { margin-left: auto; color: var(--ink-3); }
+.v4m__it .v4m__hint { margin-left: auto; font: 400 12px var(--mono); color: var(--ink-3); }
+.v4m__it--danger, .v4m__it--danger svg { color: var(--bad); }
+.v4m__it--danger:focus { background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.v4m__it[role="menuitemradio"] .v4m__ck { visibility: hidden; color: var(--ink); }
+.v4m__it[aria-checked="true"] .v4m__ck { visibility: visible; }
+.v4m__it[aria-checked="true"] { font-weight: 500; }
+.v4m__it .badge { height: 20px; border: 0; padding: 0; color: inherit; font-size: 13px; }
+.v4m__sep { height: 1px; margin: 4px -4px; background: var(--line); }
+.v4m__label { padding: 6px 8px 4px; font: 400 12px/16px var(--mono); color: var(--ink-2); }
+
+/* Listbox options */
+.v4-lbl { max-height: 288px; overflow: auto; overscroll-behavior: contain; }
+.v4-opt { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 8px; border-radius: var(--r-c); font-size: 13px; cursor: default; }
+.v4-opt[data-active] { background: var(--subtle); }
+.v4-opt svg { width: 14px; height: 14px; flex: none; visibility: hidden; }
+.v4-opt[aria-selected="true"] { font-weight: 500; }
+.v4-opt[aria-selected="true"] svg { visibility: visible; }
+.v4-opt__hint { margin-left: auto; padding-left: 16px; font: 400 12px var(--mono); color: var(--ink-2); }
+
+/* ---------- 设置 ---------- */
+.v4-set { max-width: 760px; }
+.v4-tabs { position: relative; display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.v4-tab {
+  position: relative; height: 36px; padding: 0 12px; margin-bottom: -1px; border-radius: var(--r-c) var(--r-c) 0 0;
+  font-size: 14px; color: var(--ink-2); transition: color var(--d2) var(--ease-out);
+}
+.v4-tab[aria-selected="true"] { color: var(--ink); font-weight: 500; }
+.v4-tab:focus-visible { outline-offset: -2px; }
+.v4-tabs__ind {
+  position: absolute; left: 0; bottom: -1px; width: 100px; height: 2px; border-radius: 2px; background: var(--ink);
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+  transition: transform 250ms var(--ease-in-out);
+}
+@media (hover: hover) and (pointer: fine) { .v4-tab:hover { color: var(--ink); } }
+
+.v4-panel { border: 1px solid var(--line); outline-offset: 4px; }
+.v4-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 20px; }
+.v4-row + .v4-row { border-top: 1px solid var(--line); }
+.v4-row__txt { min-width: 0; }
+.v4-row__t { font-weight: 500; }
+.v4-row__d { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+.v4-row.is-off .v4-row__t { color: var(--ink-2); }
+.v4-row .btn.is-done { color: var(--ok-text); border-color: transparent; background: none; pointer-events: none; }
+
+/* Switch (Headless UI): thumb slides 200ms, stretches 4px while pressed (scaleX, from its resting edge) */
+/* the button is a 44×44 tap target; the 36×20 track is drawn by ::before */
+.v4-sw { position: relative; flex: none; width: 44px; height: 44px; margin: -12px -4px; border-radius: var(--r-c); }
+.v4-sw::before { content: ""; position: absolute; left: 4px; top: 12px; width: 36px; height: 20px; border-radius: 999px; background: var(--line-strong); transition: background 200ms var(--ease-out); }
+.v4-sw[aria-checked="true"]::before { background: var(--accent); }
+.v4-sw__thumb {
+  position: absolute; left: 6px; top: 14px; width: 16px; height: 16px; border-radius: 999px; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 0 0 .5px rgba(0, 0, 0, .04);
+  transform-origin: 0 50%; transition: transform 200ms var(--ease-out); pointer-events: none;
+}
+.v4-sw[aria-checked="true"] .v4-sw__thumb { transform: translateX(16px); transform-origin: 100% 50%; }
+.v4-sw:active .v4-sw__thumb { transform: scaleX(1.25); }
+.v4-sw[aria-checked="true"]:active .v4-sw__thumb { transform: translateX(16px) scaleX(1.25); }
+.v4-row__t[data-sw-label] { cursor: pointer; }
+
+/* Listbox button */
+.v4-lb {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; min-width: 200px; height: 32px; padding: 0 8px 0 10px;
+  border: 1px solid var(--line); border-radius: var(--r-c); background: var(--surface); font-size: 13px; text-align: left;
+  transition: border-color var(--d1) var(--ease-out), box-shadow var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out);
+}
+.v4-lb svg { width: 14px; height: 14px; flex: none; color: var(--ink-3); }
+.v4-lb[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.v4-lb:disabled { opacity: .5; cursor: not-allowed; }
+.v4-lb:not(:disabled):active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .v4-lb:not(:disabled):hover { border-color: var(--line-strong); } }
+
+/* Accordion (Radix): height via grid-template-rows 0fr → 1fr, chevron turns */
+.v4-faq { padding: 16px 20px 4px; border-top: 1px solid var(--line); }
+.v4-faq__h { font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.v4-acc__it + .v4-acc__it { border-top: 1px solid var(--line); }
+.v4-acc h4 { margin: 0; font: inherit; }
+.v4-acc__trg { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0; text-align: left; font-weight: 500; }
+.v4-acc__trg svg { width: 16px; height: 16px; flex: none; color: var(--ink-2); transition: transform 250ms var(--ease-in-out); }
+.v4-acc__trg[aria-expanded="true"] svg { transform: rotate(180deg); }
+.v4-acc__trg:focus-visible { outline-offset: -2px; border-radius: var(--r-c); }
+.v4-acc__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 250ms var(--ease-in-out), visibility 0s linear 250ms; }
+.v4-acc__panel.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 250ms var(--ease-in-out), visibility 0s; }
+.v4-acc__inner { min-height: 0; overflow: hidden; }
+.v4-acc__inner p { padding: 0 28px 16px 0; font-size: 13px; line-height: 22px; color: var(--ink-2); max-width: 68ch; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  /* 46px so items stay ≥44px even while the layer is at its scale(.96) enter/exit state */
+  .v4m .v4m__it, .v4-lbl .v4-opt { height: 46px; min-height: 46px; flex: none; }
+  .v4m .v4m__it .badge { height: 24px; }
+  .v4-tab { height: 44px; }
+  .v4-row { flex-wrap: wrap; gap: 12px; padding: 14px 16px; }
+  .v4-row__txt { flex: 1 1 200px; }
+  .v4-lb { height: 44px; flex: 1 1 100%; }
+  .v4-faq { padding: 12px 16px 4px; }
+}
+
+/* ---------- reduced motion: opacity only, ≤120ms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .v4-pop, .v4-pop.is-open { transform: none !important; transition: opacity 100ms linear, visibility 0s linear 100ms; }
+  .v4-pop.is-open { transition: opacity 100ms linear, visibility 0s; }
+  .v4-tabs__ind, .v4-sw__thumb, .v4-acc__trg svg { transition: none; }
+  .v4-sw:active .v4-sw__thumb { transform: none; }
+  .v4-sw[aria-checked="true"]:active .v4-sw__thumb { transform: translateX(16px); }
+  .v4-acc__panel, .v4-acc__panel.is-open { transition: none; }
+  .v4-acc__panel .v4-acc__inner { opacity: 0; transition: opacity 100ms linear; }
+  .v4-acc__panel.is-open .v4-acc__inner { opacity: 1; }
+  .v4-lb:not(:disabled):active { transform: none; }
+}

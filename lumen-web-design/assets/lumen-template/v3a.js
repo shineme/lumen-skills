@@ -309,7 +309,6 @@
       const g = b.dataset.go;
       hoverIt = null; placeTip();
       if (g === 'cmd') { const o = $('#openCmd'); if (o) o.click(); return; }
-      if (g === 'settings') { const s2 = $('#side [data-pop]'); if (s2) s2.click(); return; }
       L.go(g); history.replaceState(null, '', '#' + g);
     }));
     measure();

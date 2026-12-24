@@ -13,6 +13,14 @@
     <link rel="stylesheet" href="v3.css" />
     <link rel="stylesheet" href="v3c.css" />
     <link rel="stylesheet" href="v3d.css" />
+    <link rel="stylesheet" href="v4a.css" />
+    <link rel="stylesheet" href="v4b.css" />
+    <link rel="stylesheet" href="v4c.css" />
+    <link rel="stylesheet" href="v4d.css" />
+    <link rel="stylesheet" href="v4e.css" />
+    <link rel="stylesheet" href="vendor/lenis.css" />
+    <link rel="stylesheet" href="v5f.css" />
+    <link rel="stylesheet" href="v5g.css" />
   </head>
   <body>
     <a class="skip" href="#main">跳到主要内容</a>
@@ -43,7 +51,9 @@
         <a href="#activity" data-sec="activity">客户</a>
         <a href="#calendar" data-sec="calendar">日程</a>
         <a href="#files" data-sec="files">文件</a>
-        <button type="button" data-pop="settingsMenu" aria-haspopup="menu" aria-expanded="false" data-pop-side="right">设置</button>
+        <a href="#settings" data-sec="settings">设置</a>
+        <a href="#recap" data-sec="recap">年度回顾</a>
+        <a href="#changelog" data-sec="changelog">更新日志</a>
       </nav>
 
       <main class="main" id="main">
@@ -203,6 +213,25 @@
               <button class="icon-btn" type="button" data-page="last" aria-label="最后一页" data-tip="最后一页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 4-4 4M8 4l4 4-4 4" /></svg></button>
             </div>
           </div>
+          <div class="x-flow" id="flow" role="region" aria-labelledby="flowTitle">
+            <div class="x-flow__cap"><h3 id="flowTitle">订单是如何流转的</h3><small>Motion Canvas 风格 · 生成器时间线</small></div>
+            <div class="x-flow__stage"><canvas id="flowCv" role="img" aria-label="订单流程：下单、支付、风控，被拒订单从风控分支到退款，其余进入仓库、物流，最后签收"></canvas></div>
+            <div class="x-flow__bar">
+              <button class="x-flow__btn" id="flowPlay" type="button">播放</button>
+              <input type="range" id="flowScrub" min="0" max="1000" value="0" step="1" aria-label="时间线" />
+              <span class="x-flow__time" id="flowTime">0.0s</span>
+            </div>
+            <div class="x-flow__steps" role="group" aria-label="逐步查看">
+              <button class="x-flow__btn" type="button" data-step="0">下单</button>
+              <button class="x-flow__btn" type="button" data-step="1">支付</button>
+              <button class="x-flow__btn" type="button" data-step="2">风控</button>
+              <button class="x-flow__btn" type="button" data-step="3">退款</button>
+              <button class="x-flow__btn" type="button" data-step="4">仓库</button>
+              <button class="x-flow__btn" type="button" data-step="5">物流</button>
+              <button class="x-flow__btn" type="button" data-step="6">签收</button>
+            </div>
+            <p class="x-flow__status" id="flowStatus" aria-live="polite"></p>
+          </div>
         </section>
 
         <!-- embla-carousel — 近期活动 -->
@@ -229,6 +258,78 @@
             </div>
           </div>
           <div class="car__dots" id="carDots" aria-label="选择页"></div>
+
+          <!-- v4d — swiper (cards effect): 报告封面 -->
+          <div class="v4s" id="reps">
+            <div class="v4s__head">
+              <div>
+                <h3 class="v4s__title" id="repsT">报告封面</h3>
+                <p class="v4s__sub">拖动或滑走最上面一张，下一份从后面升起，循环翻阅</p>
+              </div>
+              <div class="v4s__nav">
+                <button class="icon-btn" type="button" id="repPrev" aria-label="上一份报告" data-tip="上一份" aria-controls="repStage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg></button>
+                <p class="v4s__frac mono" id="repFrac" aria-live="polite" aria-atomic="true">1 / 6</p>
+                <button class="icon-btn" type="button" id="repNext" aria-label="下一份报告" data-tip="下一份" aria-controls="repStage"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>
+              </div>
+            </div>
+            <div class="v4s__body">
+              <div class="v4s__stage" id="repStage" tabindex="0" role="region" aria-roledescription="轮播" aria-label="报告封面，可用左右方向键切换">
+                <article class="v4s__card v4s__card--ink" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>月报</span><span class="mono">06-17</span></p>
+                  <h4>5 月经营月报</h4>
+                  <p class="v4s__fig mono">¥1,126,100</p>
+                  <p class="v4s__lab">5 月营收 · 环比 +13.2%</p>
+                  <p class="v4s__m">PDF · 24 页 · 林夏</p>
+                  <div class="v4s__more" hidden><p>天猫渠道占比首次超过官网，客单价 ¥226，比 4 月高 ¥14。</p><ul><li>天猫 31.4%，官网 29.8%</li><li>退款率 2.1%，下降 0.4 个百分点</li></ul></div>
+                </article>
+                <article class="v4s__card" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>周报</span><span class="mono">06-14</span></p>
+                  <h4>618 预热周报</h4>
+                  <p class="v4s__fig mono">2,846</p>
+                  <p class="v4s__lab">预售订单 · 同比 +22%</p>
+                  <p class="v4s__m">PDF · 12 页 · 周屿</p>
+                  <div class="v4s__more" hidden><p>满减券核销率 38%，微信小程序的预售转化最高。</p><ul><li>小程序预售转化 4.6%</li><li>加购未付款 412 单，已安排短信提醒</li></ul></div>
+                </article>
+                <article class="v4s__card" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>专题</span><span class="mono">06-06</span></p>
+                  <h4>Q2 中期退款原因分析</h4>
+                  <p class="v4s__fig mono">61%</p>
+                  <p class="v4s__lab">退款来自尺码不符与物流延迟</p>
+                  <p class="v4s__m">PDF · 9 页 · 许棠</p>
+                  <div class="v4s__more" hidden><p>建议先改详情页尺码表，再把华南仓的承运商换掉。</p><ul><li>尺码不符 38%</li><li>物流延迟 23%</li></ul></div>
+                </article>
+                <article class="v4s__card v4s__card--ink" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>对账</span><span class="mono">06-05</span></p>
+                  <h4>5 月渠道对账报告</h4>
+                  <p class="v4s__fig mono">0.12%</p>
+                  <p class="v4s__lab">差异率 · 6 笔待核对</p>
+                  <p class="v4s__m">XLSX · 6 张表 · 王川</p>
+                  <div class="v4s__more" hidden><p>天猫与京东已对平，微信支付有 6 笔回调延迟，需人工核对。</p><ul><li>差异金额 ¥1,384</li><li>6 月 20 日前处理完</li></ul></div>
+                </article>
+                <article class="v4s__card" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>分析</span><span class="mono">06-02</span></p>
+                  <h4>会员复购分析</h4>
+                  <p class="v4s__fig mono">28.6%</p>
+                  <p class="v4s__lab">90 天复购率 · 比 Q1 高 3.1 个百分点</p>
+                  <p class="v4s__m">PDF · 15 页 · 陈默</p>
+                  <div class="v4s__more" hidden><p>复购集中在首购后第 21 到 35 天，建议第 18 天推送优惠券。</p><ul><li>金卡会员贡献 46% 的复购营收</li><li>复购客单价 ¥248</li></ul></div>
+                </article>
+                <article class="v4s__card" aria-roledescription="幻灯片">
+                  <p class="v4s__k"><span>月报</span><span class="mono">05-16</span></p>
+                  <h4>4 月经营月报</h4>
+                  <p class="v4s__fig mono">¥994,800</p>
+                  <p class="v4s__lab">4 月营收 · 环比 +6.8%</p>
+                  <p class="v4s__m">PDF · 22 页 · 林夏</p>
+                  <div class="v4s__more" hidden><p>五一期间小程序订单翻倍，线下门店渠道上线首月贡献 4% 营收。</p><ul><li>小程序订单 +104%</li><li>新开门店 3 家</li></ul></div>
+                </article>
+              </div>
+              <div class="v4s__info" id="repInfo">
+                <p class="eyebrow">摘要</p>
+                <h4 class="v4s__info-t" id="repInfoT"></h4>
+                <div class="v4s__info-b" id="repInfoB"></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- dnd-kit — 今日任务 -->
@@ -315,6 +416,18 @@
               <h2>文件</h2>
             </div>
           </div>
+          <figure class="x-rv" id="rv" aria-label="本周战报视频预览">
+            <figcaption class="x-rv__cap"><b>本周战报</b> <span class="x-rv__demo">演示数据</span> <small>30fps · 240 帧 · 8 秒</small></figcaption>
+            <div class="x-rv__stage" tabindex="0" aria-label="播放器：空格播放暂停，左右键逐帧，J K L 倒退、暂停、快进"><canvas id="rvCanvas" role="img" aria-label="本周战报动画：标题、四个指标卡、营收曲线、结尾标志"></canvas></div>
+            <div class="x-rv__bar">
+              <button type="button" class="x-rv__btn" id="rvPlay" aria-label="播放">▶</button>
+              <input type="range" id="rvScrub" min="0" max="239" value="0" step="1" aria-label="帧" />
+              <output id="rvCount" class="x-rv__count">frame 1 / 240</output>
+              <button type="button" class="x-rv__btn" id="rvLoop" aria-pressed="true">循环</button>
+              <button type="button" class="x-rv__btn" id="rvRate" aria-label="播放速度">1×</button>
+              <button type="button" class="x-rv__btn" id="rvExport">导出 GIF/MP4</button>
+            </div>
+          </figure>
           <div class="dz" id="dz" role="button" tabindex="0" aria-describedby="dzHint">
             <input type="file" id="dzInput" multiple accept="image/*,application/pdf,.pdf" hidden />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" /></svg>
@@ -322,6 +435,160 @@
             <p class="dz__h" id="dzHint">图片或 PDF，单个文件不超过 10 MB</p>
           </div>
           <ul class="files" id="fileList" aria-label="文件列表"></ul>
+        </section>
+
+        <!-- v4a — Radix Tabs + Accordion, Headless UI Switch + Listbox -->
+        <section class="sec" id="settings" data-crumb="设置">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">林夏 · linxia@lumen.cn · 上海运营中心</p>
+              <h2>设置</h2>
+            </div>
+          </div>
+          <div class="v4-set">
+            <div class="v4-tabs" role="tablist" aria-label="设置分类">
+              <button class="v4-tab" type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true">通用</button>
+              <button class="v4-tab" type="button" role="tab" id="tab-notify" aria-controls="panel-notify" aria-selected="false" tabindex="-1">通知</button>
+              <button class="v4-tab" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1">安全</button>
+              <span class="v4-tabs__ind" aria-hidden="true"></span>
+            </div>
+
+            <div class="v4-panel mat-card" role="tabpanel" id="panel-general" aria-labelledby="tab-general" tabindex="0">
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t" id="lbLangL">界面语言</p><p class="v4-row__d">日期显示为 <span class="mono" id="langEg">2025年6月18日星期三</span></p></div>
+                <button class="v4-lb" type="button" id="lbLang" data-lb="lang" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbLangL lbLang" aria-controls="lbLangList"><span class="v4-lb__val">简体中文</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3" /></svg></button>
+              </div>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t" id="lbTzL">时区</p><p class="v4-row__d">北京时间 06-18 14:30 的订单显示为 <span class="mono" id="tzEg">06-18 14:30</span></p></div>
+                <button class="v4-lb" type="button" id="lbTz" data-lb="tz" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbTzL lbTz" aria-controls="lbTzList"><span class="v4-lb__val">(UTC+08:00) 上海</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3" /></svg></button>
+              </div>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t" id="swCompactL">紧凑模式</p><p class="v4-row__d" id="swCompactD">订单表格行高从 44px 收紧到 36px，一屏多看几行</p></div>
+                <button class="v4-sw" type="button" role="switch" aria-checked="false" aria-labelledby="swCompactL" aria-describedby="swCompactD" data-sw="compact"><span class="v4-sw__thumb"></span></button>
+              </div>
+            </div>
+
+            <div class="v4-panel mat-card" role="tabpanel" id="panel-notify" aria-labelledby="tab-notify" tabindex="0" hidden>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t" id="swMailL">邮件通知</p><p class="v4-row__d" id="swMailD">订单状态变化、退款与审批提醒发送到 linxia@lumen.cn</p></div>
+                <button class="v4-sw" type="button" role="switch" aria-checked="true" aria-labelledby="swMailL" aria-describedby="swMailD" data-sw="mail"><span class="v4-sw__thumb"></span></button>
+              </div>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t" id="swWeeklyL">每周报告</p><p class="v4-row__d" id="swWeeklyD">汇总营收、订单与转化率，附渠道拆分</p></div>
+                <button class="v4-sw" type="button" role="switch" aria-checked="true" aria-labelledby="swWeeklyL" aria-describedby="swWeeklyD" data-sw="weekly"><span class="v4-sw__thumb"></span></button>
+              </div>
+              <div class="v4-row" id="rowSend">
+                <div class="v4-row__txt"><p class="v4-row__t" id="lbSendL">报告发送时间</p><p class="v4-row__d" id="lbSendD">下一份：6 月 23 日 周一 09:00</p></div>
+                <button class="v4-lb" type="button" id="lbSend" data-lb="send" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbSendL lbSend" aria-controls="lbSendList"><span class="v4-lb__val">每周一 09:00</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 6.5 3-3 3 3M5 9.5l3 3 3-3" /></svg></button>
+              </div>
+            </div>
+
+            <div class="v4-panel mat-card" role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0" hidden>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t">二次验证</p><p class="v4-row__d">登录时额外输入验证器 App 中的 6 位验证码</p></div>
+                <button class="btn" type="button" id="setOtp" aria-haspopup="dialog">启用</button>
+              </div>
+              <div class="v4-row">
+                <div class="v4-row__txt"><p class="v4-row__t">登录设备</p><p class="v4-row__d">MacBook Pro · Chrome · 上海（当前） / iPhone 15 · Lumen App · 上海 · 2 小时前</p></div>
+              </div>
+              <div class="v4-faq">
+                <h3 class="v4-faq__h">常见问题</h3>
+                <div class="v4-acc" id="faq">
+                  <div class="v4-acc__it">
+                    <h4><button class="v4-acc__trg" type="button" id="faq1-t" aria-expanded="false" aria-controls="faq1">换了手机，验证器里的验证码怎么办？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button></h4>
+                    <div class="v4-acc__panel" id="faq1" role="region" aria-labelledby="faq1-t" inert><div class="v4-acc__inner"><p>在旧手机上打开验证器导出账户，或用启用时保存的 10 个备用码登录，再到这里重新绑定。备用码每个只能用一次。</p></div></div>
+                  </div>
+                  <div class="v4-acc__it">
+                    <h4><button class="v4-acc__trg" type="button" id="faq2-t" aria-expanded="false" aria-controls="faq2">登录状态会保留多久？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button></h4>
+                    <div class="v4-acc__panel" id="faq2" role="region" aria-labelledby="faq2-t" inert><div class="v4-acc__inner"><p>网页端 14 天未操作会自动退出，Lumen App 为 30 天。修改密码后，其他设备会立即退出。</p></div></div>
+                  </div>
+                  <div class="v4-acc__it">
+                    <h4><button class="v4-acc__trg" type="button" id="faq3-t" aria-expanded="false" aria-controls="faq3">谁能看到我的操作日志？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button></h4>
+                    <div class="v4-acc__panel" id="faq3" role="region" aria-labelledby="faq3-t" inert><div class="v4-acc__inner"><p>你本人和上海运营中心的管理员（王川、周屿）。日志保留 180 天，包含登录、导出与删除订单记录。</p></div></div>
+                  </div>
+                  <div class="v4-acc__it">
+                    <h4><button class="v4-acc__trg" type="button" id="faq4-t" aria-expanded="false" aria-controls="faq4">发现陌生设备登录怎么办？<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></button></h4>
+                    <div class="v4-acc__panel" id="faq4" role="region" aria-labelledby="faq4-t" inert><div class="v4-acc__inner"><p>立即修改密码并启用二次验证，然后联系 security@lumen.cn。工作日 2 小时内会有人回复。</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- v5f — 2026 年度回顾: GSAP scroll story (SplitText headline, pinned chapters, Flip month tiles). All figures mock. -->
+        <section class="sec v5f" id="recap" data-crumb="年度回顾">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">2026 年度回顾 · <span class="v5f-demo">演示数据</span></p>
+              <h2 class="v5f-hl" id="recapHl">这一年，Lumen 帮团队处理了 <span class="v5f-hl__n">128,406</span> 笔订单</h2>
+            </div>
+          </div>
+          <div class="v5f-story" id="recapStory">
+            <div class="v5f-stage mat-card">
+              <div class="v5f-left">
+                <div class="v5f-rail" aria-hidden="true"><span class="v5f-rail__fill"></span></div>
+                <ol class="v5f-chs" aria-label="年度指标">
+                  <li class="v5f-ch is-on" data-to="1284" data-dec="0" data-pre="¥">
+                    <p class="v5f-ch__n mono">01 / 04</p>
+                    <h3 class="v5f-ch__t"><span>营收</span></h3>
+                    <p class="v5f-ch__fig"><span class="v5f-num mono" aria-hidden="true">¥1,284</span><span class="v5f-ch__u" aria-hidden="true">万</span><span class="v5f-sr">¥1,284 万</span></p>
+                    <p class="v5f-ch__d"><span class="v5f-up mono">+38%</span> 较上一年</p>
+                  </li>
+                  <li class="v5f-ch" data-to="3912" data-dec="0">
+                    <p class="v5f-ch__n mono">02 / 04</p>
+                    <h3 class="v5f-ch__t"><span>新客户</span></h3>
+                    <p class="v5f-ch__fig"><span class="v5f-num mono" aria-hidden="true">3,912</span><span class="v5f-ch__u" aria-hidden="true">家</span><span class="v5f-sr">3,912 家</span></p>
+                    <p class="v5f-ch__d">全年首次下单的客户</p>
+                  </li>
+                  <li class="v5f-ch" data-to="1.8" data-dec="1">
+                    <p class="v5f-ch__n mono">03 / 04</p>
+                    <h3 class="v5f-ch__t"><span>平均履约</span></h3>
+                    <p class="v5f-ch__fig"><span class="v5f-num mono" aria-hidden="true">1.8</span><span class="v5f-ch__u" aria-hidden="true">天</span><span class="v5f-sr">1.8 天</span></p>
+                    <p class="v5f-ch__d">从下单到签收</p>
+                  </li>
+                  <li class="v5f-ch" data-to="4.8" data-dec="1">
+                    <p class="v5f-ch__n mono">04 / 04</p>
+                    <h3 class="v5f-ch__t"><span>满意度</span></h3>
+                    <p class="v5f-ch__fig"><span class="v5f-num mono" aria-hidden="true">4.8</span><span class="v5f-ch__u" aria-hidden="true">/ 5</span><span class="v5f-sr">4.8 / 5</span></p>
+                    <p class="v5f-ch__d">客户评价均分</p>
+                  </li>
+                </ol>
+              </div>
+              <div class="v5f-right">
+                <p class="v5f-months__h"><span class="v5f-months__t">月度营收 · 万元</span><span class="v5f-demo">演示数据</span></p>
+                <ol class="v5f-months" id="recapMonths" aria-label="2026 年月度营收，单位万元">
+                  <li class="v5f-tile" data-v="78"><span class="v5f-tile__m">1 月</span><span class="v5f-tile__v mono">78</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="64"><span class="v5f-tile__m">2 月</span><span class="v5f-tile__v mono">64</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="92"><span class="v5f-tile__m">3 月</span><span class="v5f-tile__v mono">92</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="98"><span class="v5f-tile__m">4 月</span><span class="v5f-tile__v mono">98</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="104"><span class="v5f-tile__m">5 月</span><span class="v5f-tile__v mono">104</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="118"><span class="v5f-tile__m">6 月</span><span class="v5f-tile__v mono">118</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="102"><span class="v5f-tile__m">7 月</span><span class="v5f-tile__v mono">102</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="96"><span class="v5f-tile__m">8 月</span><span class="v5f-tile__v mono">96</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="112"><span class="v5f-tile__m">9 月</span><span class="v5f-tile__v mono">112</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="124"><span class="v5f-tile__m">10 月</span><span class="v5f-tile__v mono">124</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="158"><span class="v5f-tile__m">11 月</span><span class="v5f-tile__v mono">158</span><span class="v5f-tile__bar"><i></i></span></li>
+                  <li class="v5f-tile" data-v="138"><span class="v5f-tile__m">12 月</span><span class="v5f-tile__v mono">138</span><span class="v5f-tile__bar"><i></i></span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <p class="v5f-foot">所有数字均为演示数据，仅用于展示滚动叙事效果。</p>
+        </section>
+
+        <!-- v4e — React Markdown: 更新日志 (markdown string lives in v4e.js) -->
+        <section class="sec" id="changelog" data-crumb="更新日志">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">2026-12-24 · v2.0 → v4.0</p>
+              <h2>更新日志</h2>
+            </div>
+          </div>
+          <div class="v4e-log">
+            <article class="v4e-md" id="clBody" aria-label="Lumen 更新日志"></article>
+            <nav class="v4e-toc" id="clToc" aria-label="更新日志目录"></nav>
+          </div>
         </section>
       </main>
     </div>
@@ -357,13 +624,6 @@
       <button type="button" role="menuitem" data-run="mode">切换外观</button>
       <hr />
       <button type="button" role="menuitem" data-run="logout">退出登录</button>
-    </div>
-    <div class="pop" id="settingsMenu" role="menu" aria-label="设置" hidden>
-      <span class="arrow" aria-hidden="true"></span>
-      <p class="pop__label">设置</p>
-      <button type="button" role="menuitem" data-run="mode">切换外观</button>
-      <button type="button" role="menuitem" data-run="notify">通知偏好</button>
-      <button type="button" role="menuitem" data-run="otp">二次验证</button>
     </div>
     <div class="pop" id="statusPop" role="group" aria-label="按状态筛选" hidden>
       <span class="arrow" aria-hidden="true"></span>
@@ -403,18 +663,60 @@
 
     <!-- new order dialog -->
     <div class="overlay" id="orderDlg" hidden>
-      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="orderTitle" aria-describedby="orderDesc">
         <h2 id="orderTitle">新建订单</h2>
-        <p>订单会立即出现在列表顶部。</p>
-        <label class="dlg__f">客户<span class="field"><input id="fCust" type="text" placeholder="如：杭州云栖科技有限公司" /></span></label>
-        <label class="dlg__f">金额（元）<span class="field"><input id="fAmt" type="text" inputmode="decimal" placeholder="12800" class="mono" /></span></label>
-        <label class="dlg__f">渠道<span class="field"><select id="fChan"><option>官网</option><option>微信小程序</option><option>天猫</option><option>京东</option><option>线下门店</option></select></span></label>
+        <p id="orderDesc">保存后订单出现在列表顶部，确认邮件发送到客户邮箱。</p>
+        <div class="v4e-f" data-f="cust">
+          <div class="v4e-f__top"><label for="fCust">客户</label></div>
+          <span class="field"><input id="fCust" type="text" list="fCustList" autocomplete="off" placeholder="如：杭州云栖科技有限公司" aria-required="true" aria-describedby="fCustErr" /></span>
+          <p class="v4e-err" id="fCustErr" aria-live="polite"><span></span></p>
+        </div>
+        <div class="v4e-row">
+          <div class="v4e-f" data-f="amt">
+            <div class="v4e-f__top"><label for="fAmt">金额</label></div>
+            <span class="field"><input id="fAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="¥12,800.00" class="mono" aria-required="true" aria-describedby="fAmtErr" /></span>
+            <p class="v4e-err" id="fAmtErr" aria-live="polite"><span></span></p>
+          </div>
+          <div class="v4e-f" data-f="chan">
+            <div class="v4e-f__top"><label for="fChan">渠道</label></div>
+            <span class="field"><select id="fChan"><option>官网</option><option>微信小程序</option><option>天猫</option><option>京东</option><option>线下门店</option></select></span>
+            <p class="v4e-err" aria-hidden="true"><span></span></p>
+          </div>
+        </div>
+        <div class="v4e-f" data-f="mail">
+          <div class="v4e-f__top"><label for="fMail">客户邮箱</label></div>
+          <span class="field"><input id="fMail" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="caigou@yunqi-tech.cn" aria-required="true" aria-describedby="fMailErr" /></span>
+          <p class="v4e-err" id="fMailErr" aria-live="polite"><span></span></p>
+        </div>
+        <div class="v4e-f" data-f="due">
+          <div class="v4e-f__top"><span id="fDueL" class="v4e-lab">交付日期</span></div>
+          <button class="field v4e-date" type="button" id="fDue" aria-haspopup="dialog" aria-expanded="false" aria-controls="fDueCal" aria-labelledby="fDueL fDueV" aria-describedby="fDueErr" aria-required="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" /><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke-linecap="round" /></svg>
+            <span class="v4e-date__v is-empty" id="fDueV">选择日期</span>
+          </button>
+          <p class="v4e-err" id="fDueErr" aria-live="polite"><span></span></p>
+        </div>
+        <div class="v4e-f" data-f="note">
+          <div class="v4e-f__top"><label for="fNote">备注 <span class="v4e-opt">选填</span></label><span class="v4e-count" id="fNoteN" aria-live="off">0 / 200</span></div>
+          <span class="field v4e-area"><textarea id="fNote" rows="2" placeholder="如：发票抬头与收货地址同合同" aria-describedby="fNoteN fNoteErr"></textarea></span>
+          <p class="v4e-err" id="fNoteErr" aria-live="polite"><span></span></p>
+        </div>
         <p class="dlg__err" id="fErr" role="alert"></p>
         <div class="dlg__acts">
           <button class="btn" type="button" data-close>取消</button>
-          <button class="btn btn--primary" type="button" id="fSave">保存订单</button>
+          <button class="btn btn--primary v4e-submit" type="button" id="fSave"><span class="v4e-submit__l">保存订单</span><span class="v4e-submit__ic v4e-submit__ic--spin" aria-hidden="true"><span class="spin"></span></span><span class="v4e-submit__ic v4e-submit__ic--ok" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button>
         </div>
       </div>
+      <aside class="v4e-cal" id="fDueCal" role="dialog" aria-label="选择交付日期" aria-modal="false">
+        <div class="v4e-cal__head">
+          <button class="icon-btn" type="button" id="fDuePrev" aria-label="上个月"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg></button>
+          <p class="v4e-cal__t" id="fDueT" aria-live="polite"></p>
+          <button class="icon-btn" type="button" id="fDueNext" aria-label="下个月"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>
+        </div>
+        <div id="fDueGrid"></div>
+        <div class="v4e-cal__foot"><span>今天之前的日期不可选</span><button class="btn" type="button" id="fDueToday">今天</button></div>
+      </aside>
+      <datalist id="fCustList"></datalist>
     </div>
 
     <!-- input-otp -->
@@ -490,5 +792,22 @@
     <script src="v3b.js"></script>
     <script src="v3c.js"></script>
     <script src="v3d.js"></script>
+    <script src="v4a.js"></script>
+    <script src="v4b.js"></script>
+    <script src="v4c.js"></script>
+    <script src="v4d.js"></script>
+    <script src="v4e.js"></script>
+    <script src="vendor/lenis.min.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
+    <script src="vendor/SplitText.min.js"></script>
+    <script src="vendor/Flip.min.js"></script>
+    <script src="v5f.js"></script>
+    <script src="vendor/anime.umd.min.js"></script>
+    <script src="v5g.js"></script>
+    <link rel="stylesheet" href="v5h1.css" />
+    <script src="v5h1.js"></script>
+    <link rel="stylesheet" href="v5h2.css" />
+    <script src="v5h2.js"></script>
   </body>
 </html>
