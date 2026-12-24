@@ -1,0 +1,186 @@
+/* Lumen v2 — motion, phase A (MOTION.md: laws, tokens, A–F, H, M, N). Loaded after v2.css / v2b.css.
+   Only transform, opacity and clip-path move (blur only masks the range swap, per F). Phase B (G, I–L) is appended at the end; its JS is motion-v2b.js. */
+[hidden] { display: none !important; }
+
+/* ---------- tokens (the single source for easing + motion durations) ---------- */
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);      /* enter / exit */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);  /* on-screen move / morph */
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);   /* sheets, bulk bar */
+  --ease: ease;                                  /* hover / colour; toasts */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.104 26.9%, 1.096, 1.074 32.8%, 1.002 42.6%, 0.983 48.2%, 0.996 63.4%, 1.001 77.4%, 1);
+  --d-press: 140ms;
+  --d-tip: 125ms; --d-tip-out: 80ms;
+  --d-pop: 180ms; --d-pop-out: 120ms;
+  --d-dlg: 220ms; --d-dlg-out: 150ms;
+  --d-move: 250ms;
+  --d-toast: 400ms; --d-toast-out: 260ms;
+  --d-reveal: 500ms;
+  --d-nf: 500ms;
+}
+
+/* ---------- B. press (feedback) ---------- */
+.btn { transition: background var(--d1) var(--ease-out), border-color var(--d1) var(--ease-out), opacity var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.icon-btn { transition: background var(--d1) var(--ease-out), color var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.search-trigger { transition: border-color var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.avatar { transition: border-color var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.side a, .side button { transition: color var(--d2) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.seg button { transition: color var(--d2) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.sort { transition: background var(--d1) var(--ease-out), color var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.toast__act { transition: opacity var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.car__dots button { transition: transform var(--d-press) var(--ease-out); }
+.day { transition: background var(--d1) var(--ease-out), color var(--d1) var(--ease-out), transform var(--d-press) var(--ease-out); }
+.btn:active, .seg button:active, .side a:active, .side button:active, .search-trigger:active, .sort:active, .toast__act:active { transform: scale(.97); }
+.icon-btn:active, .avatar:active, .car__dots button:active, .day:active { transform: scale(.94); }
+
+/* ---------- law 8b: hover visuals only where hover is real ---------- */
+@media not all and (hover: hover) and (pointer: fine) {
+  .btn:not([aria-expanded="true"]):hover { background: var(--surface); border-color: var(--line); }
+  .btn--primary:hover { background: var(--ink); border-color: var(--ink); opacity: 1; }
+  .bulk .btn:hover { background: none; border-color: transparent; }
+  .date-chip:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+  .icon-btn:hover { background: none; color: var(--ink-2); }
+  .search-trigger:hover { border-color: var(--line); }
+  .avatar:not([aria-expanded="true"]):hover { border-color: var(--line); }
+  .side a:not([aria-current]):hover, .side button:hover { color: var(--ink-2); }
+  .sort:hover { background: none; color: inherit; }
+  .grid tbody tr:not([aria-selected="true"]):hover { background: transparent; }
+  .task:not(.is-lifted):hover { border-color: var(--line); }
+  .dz:not(.is-accept):not(.is-reject):hover { border-color: var(--line-strong); }
+  .car__dots button:not([aria-current="true"]):hover::before { background: var(--line-strong); }
+}
+
+/* ---------- C. popovers + tooltips: scale from the trigger side (origin set by place()) ---------- */
+.pop, .tip { transition: opacity var(--d-pop-out) var(--ease-out), transform var(--d-pop-out) var(--ease-out), visibility 0s linear var(--d-pop-out); }
+.tip { transition-duration: var(--d-tip-out), var(--d-tip-out), 0s; transition-delay: 0s, 0s, var(--d-tip-out); }
+.pop.is-open { transition: opacity var(--d-pop) var(--ease-out), transform var(--d-pop) var(--ease-out), visibility 0s; }
+.tip.is-open { transition: opacity var(--d-tip) var(--ease-out), transform var(--d-tip) var(--ease-out), visibility 0s; }
+.tip.is-instant, .tip.is-instant.is-open { transition: none; }  /* warm neighbours: no transition at all */
+.pop:not(.is-open), .tip { pointer-events: none; }
+
+/* ---------- D. dialogs (centred, scale .96); ⌘K .97 fade on click, instant on keyboard ---------- */
+.overlay { transition: opacity var(--d-dlg-out) var(--ease-out); }
+.overlay.is-open { transition-duration: var(--d-dlg); }
+.overlay:not(.is-open) { pointer-events: none; }
+.overlay > div { opacity: 0; transform: scale(.96); transition: transform var(--d-dlg-out) var(--ease-out), opacity var(--d-dlg-out) var(--ease-out); }
+.overlay.is-open > div { opacity: 1; transform: none; transition-duration: var(--d-dlg); }
+#cmd > .cmd { transform: scale(.97); }
+#cmd.is-open > .cmd { transform: none; }
+#cmd, #cmd > .cmd { transition-duration: var(--d-pop-out); }
+#cmd.is-open, #cmd.is-open > .cmd { transition-duration: var(--d-pop); }
+.overlay.is-instant, .overlay.is-instant > div { transition: none !important; }
+.cmd__body { transition: height 200ms var(--ease-in-out); }
+.cmd__hl { transition: none; }  /* keyboard list navigation: instant */
+@media (max-width: 760px) {
+  .overlay > div, #cmd > .cmd { transform: translateY(24px); transition-timing-function: var(--ease-drawer); }
+}
+
+/* ---------- E. indicators + clip-path segmented label ---------- */
+.side__ind { transition: transform var(--d-move) var(--ease-in-out), width var(--d-move) var(--ease-in-out); }
+.seg__ind { transition: transform var(--d-move) var(--ease-in-out), width var(--d-move) var(--ease-in-out), opacity var(--d2) var(--ease-out); }
+.seg.has-clip button, .seg.has-clip button[aria-checked="true"] { font-weight: 500; color: var(--ink-2); transition: transform var(--d-press) var(--ease-out); }
+.seg__clip { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path var(--d-move) var(--ease-in-out), opacity var(--d2) var(--ease-out); }
+.seg__clip span { position: absolute; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--ink); transition: transform var(--d-press) var(--ease-out); }
+.seg:has(button[data-range="7"]:active) .seg__clip [data-for="7"],
+.seg:has(button[data-range="30"]:active) .seg__clip [data-for="30"],
+.seg:has(button[data-range="90"]:active) .seg__clip [data-for="90"] { transform: scale(.97); }
+.seg.is-custom .seg__clip { opacity: 0; }
+.seg.no-t .seg__ind, .seg.no-t .seg__clip { transition: none; }
+
+/* ---------- A. KPI sparklines (drawn by stroke-dashoffset on first view) ---------- */
+.kpi__spark { display: block; width: 100%; height: 28px; margin-top: 14px; overflow: visible; color: var(--ink-3); }
+.kpi__spark path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.m-wait { opacity: 0; pointer-events: none; }
+
+/* ---------- H. toasts (sonner: 400ms ease in, faster out, swipe exits the way it travels) ---------- */
+.toast { transition: transform var(--d-toast) var(--ease), opacity var(--d-toast) var(--ease), height var(--d-toast) var(--ease); }
+.toast > * { transition: opacity var(--d-toast) var(--ease); }
+.toast.out { transition-duration: var(--d-toast-out); }
+.toast.swiping { transition: none; }
+.toast.swiped { opacity: 0; transform: translateX(110%) translateY(var(--y, 0px)) scale(var(--s, 1)); transition: transform var(--exit-d, 200ms) var(--ease-out), opacity var(--exit-d, 200ms) var(--ease-out); }
+
+/* ---------- N. number-flow ---------- */
+.nf__col { transition: transform var(--d-nf) var(--ease-out); }
+.nf__col.is-snap { transition: none; }
+
+/* ---------- law 8: reduced motion → opacity only, ≤120ms, no movement, no stagger ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity !important; transition-duration: 120ms !important; transition-delay: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+  .btn:active, .seg button:active, .side a:active, .side button:active, .search-trigger:active, .sort:active, .toast__act:active,
+  .icon-btn:active, .avatar:active, .car__dots button:active, .day:active { transform: none; }
+  .pop, .tip, .overlay > div, #cmd > .cmd, .seg__clip span { transform: none !important; }
+  .nf__col { transition: none !important; }
+  .m-wait { opacity: 1; pointer-events: auto; }
+}
+
+/* =====================================================================
+   Phase B (MOTION.md G, I, J, K, L). Sequences run in motion-v2b.js via WAAPI;
+   this holds their resting states, CSS transitions and keyframes.
+   ===================================================================== */
+
+/* ---------- G. table ---------- */
+.sort svg { transition: transform var(--d-move) var(--ease-in-out), opacity var(--d2) var(--ease-out); }  /* chevron turns 180° with the reorder */
+.grid.m-ghost { position: absolute; z-index: 1; margin: 0; table-layout: fixed; pointer-events: none; }
+.grid.m-ghost tbody tr { background: var(--surface); }
+.grid.m-ghost tbody tr[aria-selected="true"] { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--surface); }
+.grid.m-ghost td { box-sizing: border-box; }
+
+/* checkbox: square fills in 120ms, then the tick draws (short arm, then long arm) 80ms later */
+.check { transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out); }
+.check.m-draw:checked::after { opacity: 1; transform: rotate(-45deg) translate(1px, -1px) scale(1); transition: none; animation: m-tick 180ms var(--ease-out) 80ms backwards; }
+@keyframes m-tick {
+  0% { clip-path: inset(0 calc(100% - 2px) 100% 0); }
+  35% { clip-path: inset(0 calc(100% - 2px) 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+/* bulk bar: drawer curve in (300ms), quicker out (200ms) */
+.bulk { transition: transform 200ms var(--ease-drawer), opacity 200ms var(--ease-out); }
+.bulk.is-open { transition: transform 300ms var(--ease-drawer), opacity 200ms var(--ease-out); }
+
+/* hold-to-delete: a danger copy of the label wipes in left→right over 1.2s (JS drives clip-path) */
+@media (max-width: 760px) { #bulkDelete.has-hold { min-width: 44px; min-height: 44px; } }
+#bulkDelete.has-hold { position: relative; overflow: hidden; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+/* label on the danger fill uses the surface colour: white on #dc2626 in light, near-black on #f87171 in dark */
+.m-hold { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--bad); color: var(--surface); font: inherit; clip-path: inset(0 100% 0 0); pointer-events: none; }
+
+/* ---------- I. calendar ---------- */
+.cal__view { transition: height var(--d-move) var(--ease-in-out); }
+.cal__grid.is-leaving { pointer-events: none; }
+.cal .day.is-mid { background: transparent; isolation: isolate; }
+.cal .day.is-mid::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent-soft); transform-origin: 0 50%; pointer-events: none; }
+
+/* ---------- J. board: lift 150ms, drop settles on the spring, tick on 完成 ---------- */
+.task { transition: border-color var(--d1) var(--ease-out), box-shadow 150ms var(--ease-out), transform 500ms var(--spring), opacity var(--d2) var(--ease-out); }
+.task.is-lifted { transition: border-color var(--d1) var(--ease-out), box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.task .task__t { padding-right: 24px; }
+.task__ck { position: absolute; top: 12px; right: 12px; width: 16px; height: 16px; overflow: visible; pointer-events: none; }
+.task__ck circle { fill: var(--ok); fill-opacity: 0; stroke: var(--line-strong); stroke-width: 1.25; transition: stroke var(--d1) var(--ease-out); }
+.task__ck path { fill: none; stroke: var(--accent-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.col[data-col="完成"] .task__ck circle { fill-opacity: 1; stroke: var(--ok); }
+.col[data-col="完成"] .task__ck path { stroke-dashoffset: 0; }
+.m-burst { position: absolute; top: 20px; right: 20px; width: 0; height: 0; pointer-events: none; }
+.m-burst i { position: absolute; left: -1.5px; top: -1.5px; width: 3px; height: 3px; border-radius: 50%; background: var(--ink-3); opacity: 0; }
+
+/* ---------- K. dropzone ---------- */
+.dz { transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out); }
+.dz.is-accept { transform: scale(1.01); }
+.file__bar i { transition: transform 200ms linear; }
+.file.is-done .file__bar { opacity: 0; transition: opacity 200ms var(--ease-out); }
+.file.is-in { animation: m-fileIn 220ms var(--ease-out); }
+@keyframes m-fileIn { from { opacity: 0; transform: translateY(-8px); } }
+.file__done { display: inline-flex; align-items: center; gap: 4px; }
+.file__ck { width: 12px; height: 12px; flex: none; overflow: visible; }
+.file__ck path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* ---------- L. OTP ---------- */
+.otp__s.is-filled { animation: m-slot 120ms var(--ease-out); }
+@keyframes m-slot { from { opacity: 0; transform: scale(.96); } }
+.otp__s.is-caret::after { animation: m-caret 1s steps(2, jump-none) infinite; }
+@keyframes m-caret { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dz.is-accept { transform: none; }
+  .task.is-lifted { transform: none; }
+  .check.m-draw:checked::after { animation: none !important; }
+}

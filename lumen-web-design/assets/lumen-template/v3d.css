@@ -1,0 +1,9 @@
+/* Lumen v3 — phase 3d: 聚合 stack of the overview modules (v3d.js) */
+.x-headr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.x-agg { height: 34px; padding: 0 14px; border-radius: 8px; background: var(--subtle); border: 1px solid var(--line); font-size: 13px; color: var(--ink-2); transition: color var(--d2) var(--ease-out), transform var(--d1) var(--ease-out); }
+.x-agg:hover, .x-agg[aria-pressed="true"] { color: var(--ink); }
+.x-agg:active { transform: scale(.97); }
+@media (pointer: coarse), (max-width: 767px) { .x-agg { height: 44px; min-width: 44px; } }
+.ov[data-stacked] { perspective: 1200px; cursor: pointer; }
+.ov[data-stacked] > .mod { position: relative; will-change: transform; }
+.ov[data-stacked] > .mod > * { pointer-events: none; }

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen Dashboard Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="v2.css" />
+    <link rel="stylesheet" href="v2b.css" />
+    <link rel="stylesheet" href="motion-v2.css" />
+    <link rel="stylesheet" href="v3.css" />
+    <link rel="stylesheet" href="v3c.css" />
+    <link rel="stylesheet" href="v3d.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要内容</a>
+
+    <header class="top">
+      <a class="logo" href="#overview">Lumen</a>
+      <nav class="crumb" aria-label="面包屑">
+        <span>上海运营中心</span><span class="crumb__sep" aria-hidden="true">/</span><span id="crumbNow" aria-current="page">总览</span>
+      </nav>
+      <button class="search-trigger" id="openCmd" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" stroke-linecap="round" /></svg>
+        <span>搜索或跳转…</span><kbd>⌘K</kbd>
+      </button>
+      <div class="top__end">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="切换深色模式" data-tip="切换外观" data-tip-side="bottom">
+          <svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></svg>
+          <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" /></svg>
+        </button>
+        <button class="avatar" id="avatarBtn" type="button" data-pop="avatarMenu" aria-haspopup="menu" aria-expanded="false" aria-label="账户菜单" data-tip="林夏 · 产品运营" data-tip-side="bottom">林</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" id="side" aria-label="主导航">
+        <span class="side__ind" aria-hidden="true"></span>
+        <a href="#overview" data-sec="overview">总览</a>
+        <a href="#orders" data-sec="orders">订单</a>
+        <a href="#activity" data-sec="activity">客户</a>
+        <a href="#calendar" data-sec="calendar">日程</a>
+        <a href="#files" data-sec="files">文件</a>
+        <button type="button" data-pop="settingsMenu" aria-haspopup="menu" aria-expanded="false" data-pop-side="right">设置</button>
+      </nav>
+
+      <main class="main" id="main">
+        <section class="sec" id="overview" data-crumb="总览">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">2025 年 6 月 18 日 · 星期三</p>
+              <h1>早上好，林夏</h1>
+            </div>
+            <div class="x-headr">
+            <div class="seg" id="range" role="radiogroup" aria-label="时间范围">
+              <span class="seg__ind" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="false" data-range="7">7 天</button>
+              <button type="button" role="radio" aria-checked="true" data-range="30">30 天</button>
+              <button type="button" role="radio" aria-checked="false" data-range="90">90 天</button>
+            </div>
+            <button class="x-agg" type="button" id="aggBtn" aria-pressed="false" aria-controls="ov">聚合</button>
+            </div>
+          </div>
+          <div class="kpis ov" id="ov" aria-live="off">
+            <article class="mod kpi mod--hero" data-mod="rev" data-span="2" aria-label="营收">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <p class="kpi__label">营收<span class="mod__tag">本期</span></p>
+                <p class="kpi__fig"><span class="nf" data-k="rev"></span></p>
+                <p class="kpi__delta"><span class="nf" data-d="rev"></span><span>较上期</span></p>
+                <svg class="kpi__spark" data-spark="rev" aria-hidden="true" focusable="false"><path pathLength="1" /></svg>
+              </div></div>
+            </article>
+            <article class="mod kpi" data-mod="orders" data-flip aria-label="订单">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <p class="kpi__label">订单</p>
+                <p class="kpi__fig"><span class="nf" data-k="orders"></span></p>
+                <p class="kpi__delta"><span class="nf" data-d="orders"></span><span>较上期</span></p>
+                <svg class="kpi__spark" data-spark="orders" aria-hidden="true" focusable="false"><path pathLength="1" /></svg>
+              </div>
+              <div class="mod__face mod__back">
+                <div class="mod__head"><p class="kpi__label">近 7 天订单</p><p class="mod__meta mono">1,284 单</p></div>
+                <ol class="wk" id="ordWeek" aria-label="06-12 至 06-18 每日订单"></ol>
+              </div></div>
+            </article>
+            <article class="mod kpi" data-mod="conv" aria-label="转化率">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <p class="kpi__label">转化率</p>
+                <p class="kpi__fig"><span class="nf" data-k="conv"></span></p>
+                <p class="kpi__delta"><span class="nf" data-d="conv"></span><span>较上期</span></p>
+                <svg class="kpi__spark" data-spark="conv" aria-hidden="true" focusable="false"><path pathLength="1" /></svg>
+                <button class="mod__more" type="button" id="convMore" aria-haspopup="dialog">查看详情</button>
+              </div></div>
+            </article>
+            <article class="mod kpi" data-mod="users" data-flip aria-label="活跃用户">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <p class="kpi__label">活跃用户</p>
+                <p class="kpi__fig"><span class="nf" data-k="users"></span></p>
+                <p class="kpi__delta"><span class="nf" data-d="users"></span><span>较上期</span></p>
+                <svg class="kpi__spark" data-spark="users" aria-hidden="true" focusable="false"><path pathLength="1" /></svg>
+              </div>
+              <div class="mod__face mod__back">
+                <div class="mod__head"><p class="kpi__label">昨日每小时</p><p class="mod__meta mono">峰值 21:00</p></div>
+                <svg class="hr" id="usersHour" viewBox="0 0 240 80" preserveAspectRatio="none" role="img" aria-label="6 月 17 日每小时活跃用户：凌晨 4 点最低 95，晚上 9 点最高 1,960" focusable="false"><path class="hr__area" /><path class="hr__line" pathLength="1" /></svg>
+                <div class="trend__x mono" aria-hidden="true"><span>00</span><span>12</span><span>23</span></div>
+              </div></div>
+            </article>
+            <article class="mod mod--trend" data-mod="trend" data-span="2" aria-label="营收趋势">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <div class="mod__head"><p class="kpi__label">营收趋势</p><p class="mod__meta mono" id="trendMeta"></p></div>
+                <svg class="trend" id="trend" role="img" aria-label="每日营收走势" focusable="false"><path class="trend__area" /><path class="trend__line" pathLength="1" /><circle class="trend__dot" r="3" /></svg>
+                <div class="trend__x mono" aria-hidden="true"><span id="trendFrom"></span><span id="trendTo"></span></div>
+              </div></div>
+            </article>
+            <article class="mod mod--src" data-mod="src" aria-label="流量来源">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <div class="mod__head"><p class="kpi__label">流量来源</p><p class="mod__meta">按订单数</p></div>
+                <ul class="bars" id="srcBars"></ul>
+              </div></div>
+            </article>
+            <article class="mod mod--tasks" data-mod="tasks" data-span="2" aria-label="今日任务">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <div class="mod__head"><p class="kpi__label">今日任务</p><p class="mod__meta mono">06-18</p></div>
+                <p class="mod__big"><span id="tkAll">8</span> 项 <span class="muted">· <span id="tkDoing">3</span> 进行中</span></p>
+                <div class="tbar3" id="tkBar" aria-hidden="true"><span style="flex:3"></span><span style="flex:3"></span><span style="flex:2"></span></div>
+                <p class="mod__legend"><span><i class="lg lg--todo"></i>待办 <b id="tkTodo">3</b></span><span><i class="lg lg--doing"></i>进行中 <b id="tkDoing2">3</b></span><span><i class="lg lg--done"></i>完成 <b id="tkDone">2</b></span></p>
+              </div></div>
+              <button class="mod__hit" type="button" id="tasksOpen" aria-haspopup="dialog" aria-label="展开今日任务"></button>
+            </article>
+            <article class="mod mod--status" data-mod="status" data-span="2" data-flip aria-label="系统状态">
+              <div class="mod__inner"><div class="mod__face mod__front">
+                <div class="mod__head"><p class="kpi__label">系统状态</p><p class="mod__ok"><i aria-hidden="true"></i>全部服务正常</p></div>
+                <p class="mod__big mono">99.98%<span class="muted mod__unit">近 30 天可用率</span></p>
+                <div class="uptime" id="uptime" role="img" aria-label="近 30 天每日可用率，6 月 9 日有 12 分钟降级"></div>
+              </div>
+              <div class="mod__face mod__back">
+                <div class="mod__head"><p class="kpi__label">各服务 · 近 30 天</p><p class="mod__meta">6 月 9 日降级 12 分钟</p></div>
+                <ul class="svc">
+                  <li><i aria-hidden="true"></i><span>API 网关</span><b class="mono">99.98%</b></li>
+                  <li class="is-warn"><i aria-hidden="true"></i><span>订单服务</span><b class="mono">99.97%</b></li>
+                  <li><i aria-hidden="true"></i><span>支付回调</span><b class="mono">100%</b></li>
+                  <li><i aria-hidden="true"></i><span>库存同步</span><b class="mono">99.96%</b></li>
+                  <li><i aria-hidden="true"></i><span>消息推送</span><b class="mono">100%</b></li>
+                  <li><i aria-hidden="true"></i><span>CDN</span><b class="mono">100%</b></li>
+                </ul>
+              </div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="sec" id="orders" data-crumb="订单">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow" id="ordersEyebrow">近 90 天 · 全部渠道</p>
+              <h2>订单</h2>
+            </div>
+            <button class="btn btn--primary" id="newOrder" type="button" aria-haspopup="dialog">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>新建订单
+            </button>
+          </div>
+          <div class="tbar">
+            <label class="field">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" stroke-linecap="round" /></svg>
+              <input id="q" type="search" placeholder="筛选订单号、客户、渠道" aria-label="筛选订单" autocomplete="off" />
+            </label>
+            <button class="btn" type="button" data-pop="statusPop" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3" /></svg>状态<span class="count" id="statusCount" hidden></span>
+            </button>
+            <button class="btn" type="button" data-pop="colPop" aria-haspopup="true" aria-expanded="false" data-tip="显示或隐藏列">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5" /><path d="M6.2 3v10M9.8 3v10" /></svg>列
+            </button>
+            <button class="btn date-chip" type="button" id="dateChip" hidden data-tip="清除日期范围" aria-describedby="dateChipHint">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" /><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke-linecap="round" /></svg><span id="dateChipTxt"></span><span id="dateChipHint" hidden>点击清除日期范围</span>
+              <svg class="x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m5 5 6 6M11 5l-6 6" /></svg>
+            </button>
+            <span class="tbar__meta" id="meta"></span>
+          </div>
+          <div class="tablebox">
+            <table class="grid" id="tbl" aria-label="订单列表" aria-describedby="meta">
+              <thead>
+                <tr>
+                  <th class="c-sel" scope="col"><input class="check" type="checkbox" id="selAll" aria-label="选择本页全部订单" /></th>
+                  <th scope="col" data-c="id" aria-sort="none"><button class="sort" type="button" data-sort="id">订单号<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th scope="col" data-c="cust" aria-sort="none"><button class="sort" type="button" data-sort="cust">客户<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th scope="col" class="c-num" data-c="amt" aria-sort="none"><button class="sort" type="button" data-sort="amt">金额<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th scope="col" data-c="status" aria-sort="none"><button class="sort" type="button" data-sort="status">状态<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th scope="col" data-c="date" aria-sort="descending"><button class="sort" type="button" data-sort="date">日期<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th scope="col" data-c="chan" aria-sort="none"><button class="sort" type="button" data-sort="chan">渠道<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></button></th>
+                  <th class="c-act" scope="col" aria-label="操作"></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="tfoot">
+            <p><span id="foundN"></span> · 合计 <b><span class="nf" id="sumNf"></span></b></p>
+            <div class="pager">
+              <button class="icon-btn" type="button" data-page="first" aria-label="第一页" data-tip="第一页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 4 4 4M12 4 8 8l4 4" /></svg></button>
+              <button class="icon-btn" type="button" data-page="prev" aria-label="上一页" data-tip="上一页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg></button>
+              <span id="pageInfo" aria-live="polite"></span>
+              <button class="icon-btn" type="button" data-page="next" aria-label="下一页" data-tip="下一页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>
+              <button class="icon-btn" type="button" data-page="last" aria-label="最后一页" data-tip="最后一页"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 4 4-4 4M8 4l4 4-4 4" /></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- embla-carousel — 近期活动 -->
+        <section class="sec" id="activity" data-crumb="客户">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">客户、公告与报告</p>
+              <h2>近期活动</h2>
+            </div>
+            <div class="car__nav">
+              <button class="icon-btn" type="button" id="carPrev" aria-label="上一张" data-tip="上一张" aria-controls="carTrack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg></button>
+              <button class="icon-btn" type="button" id="carNext" aria-label="下一张" data-tip="下一张" aria-controls="carTrack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>
+            </div>
+          </div>
+          <div class="car" id="car" tabindex="0" role="region" aria-roledescription="轮播" aria-label="近期活动，可用左右方向键切换">
+            <div class="car__track" id="carTrack">
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>报告</span><span class="mono">06-17</span></p><h3>5 月经营月报已生成</h3><p>营收环比 +13.2%，天猫渠道占比首次超过官网。</p><p class="slide__m">PDF · 24 页 · 林夏</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>客户</span><span class="mono">06-16</span></p><h3>杭州云栖续签年度合同</h3><p>合同金额 ¥486,000，含 3 家新门店的系统接入。</p><p class="slide__m">负责人 周屿</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>公告</span><span class="mono">06-15</span></p><h3>618 期间客服排班调整</h3><p>6 月 16 日至 20 日客服延长至 23:00，请各组确认排班表。</p><p class="slide__m">客服中心</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>发布</span><span class="mono">06-12</span></p><h3>订单导出支持按渠道拆分</h3><p>导出 CSV 时可按渠道生成多个文件，便于分别对账。</p><p class="slide__m">产品更新 v2.8</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>客户</span><span class="mono">06-10</span></p><h3>厦门鹭岛咖啡新开 4 家门店</h3><p>已开通线下门店渠道，首周订单 312 笔。</p><p class="slide__m">负责人 陈默</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>报告</span><span class="mono">06-06</span></p><h3>Q2 中期退款原因分析</h3><p>尺码不符与物流延迟占退款的 61%，建议优先优化详情页。</p><p class="slide__m">PDF · 9 页 · 许棠</p></article>
+              <article class="slide" aria-roledescription="幻灯片"><p class="slide__k"><span>公告</span><span class="mono">06-03</span></p><h3>端午假期发货安排</h3><p>5 月 31 日至 6 月 2 日暂停发货，6 月 3 日起按下单顺序发出。</p><p class="slide__m">仓储部</p></article>
+            </div>
+          </div>
+          <div class="car__dots" id="carDots" aria-label="选择页"></div>
+        </section>
+
+        <!-- dnd-kit — 今日任务 -->
+        <section class="sec" id="board" data-crumb="日程">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">拖动卡片调整顺序与状态 · 键盘：空格拿起，方向键移动</p>
+              <h2>今日任务</h2>
+            </div>
+          </div>
+          <p id="dndHelp" hidden>按空格拿起任务，用方向键移动，再按空格放下，按 Esc 取消。</p>
+          <p class="sr" id="dndLive" aria-live="assertive"></p>
+          <div class="board" id="boardCols">
+            <section class="col" data-col="待办" aria-label="待办">
+              <header class="col__head"><h3>待办</h3><span class="col__n mono"></span></header>
+              <ul class="col__list">
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">核对 5 月天猫对账单</p><p class="task__m"><span class="tag">财务</span><span class="mono">16:00</span><span class="who" aria-label="周屿">周</span></p></li>
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">回复南京紫金医疗器械报价</p><p class="task__m"><span class="tag">销售</span><span class="mono">17:30</span><span class="who" aria-label="陈默">陈</span></p></li>
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">更新 618 活动页库存</p><p class="task__m"><span class="tag">运营</span><span class="mono">18:00</span><span class="who" aria-label="林夏">林</span></p></li>
+              </ul>
+            </section>
+            <section class="col" data-col="进行中" aria-label="进行中">
+              <header class="col__head"><h3>进行中</h3><span class="col__n mono"></span></header>
+              <ul class="col__list">
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">整理退款原因周报</p><p class="task__m"><span class="tag">运营</span><span class="mono">14:00</span><span class="who" aria-label="林夏">林</span></p></li>
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">替换京东店铺主图</p><p class="task__m"><span class="tag">设计</span><span class="mono">15:30</span><span class="who" aria-label="许棠">许</span></p></li>
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">复核 618 满减券配置</p><p class="task__m"><span class="tag">营销</span><span class="mono">16:30</span><span class="who" aria-label="周屿">周</span></p></li>
+              </ul>
+            </section>
+            <section class="col" data-col="完成" aria-label="完成">
+              <header class="col__head"><h3>完成</h3><span class="col__n mono"></span></header>
+              <ul class="col__list">
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">确认端午发货排期</p><p class="task__m"><span class="tag">仓储</span><span class="mono">10:00</span><span class="who" aria-label="王川">王</span></p></li>
+                <li class="task" tabindex="0" aria-describedby="dndHelp"><p class="task__t">导出 Q2 会员名单</p><p class="task__m"><span class="tag">CRM</span><span class="mono">11:30</span><span class="who" aria-label="林夏">林</span></p></li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- react-day-picker — 日程 -->
+        <section class="sec" id="calendar" data-crumb="日程">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">选择日期范围，订单与总览指标随之更新</p>
+              <h2>日程</h2>
+            </div>
+          </div>
+          <div class="cal-wrap">
+            <div class="cal" id="cal">
+              <div class="cal__head">
+                <button class="icon-btn" type="button" id="calPrev" aria-label="上个月" data-tip="上个月"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 4-4 4 4 4" /></svg></button>
+                <p class="cal__title" id="calTitle" aria-live="polite"></p>
+                <button class="icon-btn" type="button" id="calNext" aria-label="下个月" data-tip="下个月"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4" /></svg></button>
+              </div>
+              <div class="cal__view" id="calView"></div>
+            </div>
+            <div class="cal-side">
+              <p class="eyebrow">已选范围</p>
+              <p class="cal-side__range" id="calRange">未选择</p>
+              <dl class="cal-side__stats">
+                <div><dt>天数</dt><dd class="mono" id="calDays">–</dd></div>
+                <div><dt>订单</dt><dd class="mono" id="calOrders">–</dd></div>
+                <div><dt>金额</dt><dd class="mono" id="calSum">–</dd></div>
+              </dl>
+              <div class="cal-side__presets" aria-label="快捷范围">
+                <button class="btn" type="button" data-preset="7">近 7 天</button>
+                <button class="btn" type="button" data-preset="month">本月</button>
+                <button class="btn" type="button" data-preset="last">上月</button>
+              </div>
+              <p class="cal-side__hint">点一次选开始日期，再点一次选结束日期。带圆点的日期有订单。</p>
+              <div class="cal-side__acts">
+                <button class="btn" type="button" id="calClear" disabled>清除</button>
+                <button class="btn btn--primary" type="button" id="calToOrders" disabled>查看订单</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- react-dropzone — 文件 -->
+        <section class="sec" id="files" data-crumb="文件">
+          <div class="sec__head">
+            <div>
+              <p class="eyebrow">合同、发票与商品图</p>
+              <h2>文件</h2>
+            </div>
+          </div>
+          <div class="dz" id="dz" role="button" tabindex="0" aria-describedby="dzHint">
+            <input type="file" id="dzInput" multiple accept="image/*,application/pdf,.pdf" hidden />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" /></svg>
+            <p class="dz__t" id="dzLabel">拖拽文件到这里，或<u>点击选择</u></p>
+            <p class="dz__h" id="dzHint">图片或 PDF，单个文件不超过 10 MB</p>
+          </div>
+          <ul class="files" id="fileList" aria-label="文件列表"></ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- bulk bar -->
+    <div class="bulk" id="bulk" role="region" aria-label="批量操作" aria-hidden="true" inert>
+      <span class="bulk__n" id="bulkN">已选 0 项</span>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="btn" type="button" id="bulkExport">导出</button>
+      <button class="btn btn--danger" type="button" id="bulkDelete">删除</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" id="bulkClear" aria-label="取消选择" data-tip="取消选择"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+    </div>
+
+    <!-- v3 glass dock -->
+    <nav class="dock" id="dock" aria-label="快捷导航">
+      <span class="dock__bg mat-glass" aria-hidden="true"></span>
+      <button class="dock__it" type="button" data-go="overview" aria-label="总览"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" /><rect x="11" y="3" width="6" height="6" rx="1.5" /><rect x="3" y="11" width="6" height="6" rx="1.5" /><rect x="11" y="11" width="6" height="6" rx="1.5" /></svg></button>
+      <button class="dock__it" type="button" data-go="orders" aria-label="订单"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l-.8 14H5.8z" /><path d="M7.5 7h5M7.5 10h5M7.5 13h3" /></svg></button>
+      <button class="dock__it" type="button" data-go="calendar" aria-label="日程"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2" /><path d="M3 8.5h14M7 2.5v4M13 2.5v4" /></svg></button>
+      <button class="dock__it" type="button" data-go="files" aria-label="文件"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5z" /><path d="M11 2.5V6.5h4" /></svg></button>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button class="dock__it" type="button" data-go="settings" aria-label="设置"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.5" /><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" /></svg></button>
+      <button class="dock__it" type="button" data-go="cmd" aria-label="命令面板 ⌘K"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7V5.5A1.5 1.5 0 1 0 5.5 7H7zm0 0h6m-6 0v6m6-6V5.5A1.5 1.5 0 1 1 14.5 7H13zm0 0v6m0 0h-6m6 0v1.5a1.5 1.5 0 1 0 1.5-1.5H13zm-6 0v1.5A1.5 1.5 0 1 1 5.5 13H7z" /></svg></button>
+      <span class="dock__tip" id="dockTip" aria-hidden="true" hidden></span>
+    </nav>
+
+    <!-- popovers -->
+    <div class="pop" id="avatarMenu" role="menu" aria-label="账户" hidden>
+      <span class="arrow" aria-hidden="true"></span>
+      <div class="pop__head"><b>林夏</b><span>linxia@lumen.cn</span></div>
+      <button type="button" role="menuitem" data-run="profile">个人资料</button>
+      <button type="button" role="menuitem" data-run="mode">切换外观</button>
+      <hr />
+      <button type="button" role="menuitem" data-run="logout">退出登录</button>
+    </div>
+    <div class="pop" id="settingsMenu" role="menu" aria-label="设置" hidden>
+      <span class="arrow" aria-hidden="true"></span>
+      <p class="pop__label">设置</p>
+      <button type="button" role="menuitem" data-run="mode">切换外观</button>
+      <button type="button" role="menuitem" data-run="notify">通知偏好</button>
+      <button type="button" role="menuitem" data-run="otp">二次验证</button>
+    </div>
+    <div class="pop" id="statusPop" role="group" aria-label="按状态筛选" hidden>
+      <span class="arrow" aria-hidden="true"></span>
+      <p class="pop__label">状态</p>
+      <div id="statusOpts"></div>
+      <hr />
+      <button type="button" id="statusClear">清除筛选</button>
+    </div>
+    <div class="pop" id="colPop" role="group" aria-label="显示的列" hidden>
+      <span class="arrow" aria-hidden="true"></span>
+      <p class="pop__label">显示的列</p>
+      <label><input class="check" type="checkbox" data-col="cust" checked />客户</label>
+      <label><input class="check" type="checkbox" data-col="status" checked />状态</label>
+      <label><input class="check" type="checkbox" data-col="date" checked />日期</label>
+      <label><input class="check" type="checkbox" data-col="chan" checked />渠道</label>
+    </div>
+    <div class="tip" id="tip" role="tooltip" hidden><span id="tipTxt"></span><span class="arrow" aria-hidden="true"></span></div>
+
+    <!-- cmdk -->
+    <div class="overlay" id="cmd" hidden>
+      <div class="cmd" role="dialog" aria-modal="true" aria-label="命令面板">
+        <div class="cmd__in">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" stroke-linecap="round" /></svg>
+          <input id="cmdQ" type="text" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list" placeholder="输入命令或搜索…" autocomplete="off" spellcheck="false" />
+          <kbd>esc</kbd>
+        </div>
+        <div class="cmd__body" id="cmdBody">
+          <div class="cmd__list">
+            <div class="cmd__hl" id="cmdHl" aria-hidden="true"></div>
+            <div id="cmdList" role="listbox" aria-label="结果"></div>
+            <p class="cmd__empty" id="cmdEmpty" hidden>没有结果</p>
+          </div>
+        </div>
+        <div class="cmd__foot"><span><kbd>↑↓</kbd>选择</span><span><kbd>↵</kbd>执行</span><span><kbd>esc</kbd>关闭</span></div>
+      </div>
+    </div>
+
+    <!-- new order dialog -->
+    <div class="overlay" id="orderDlg" hidden>
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+        <h2 id="orderTitle">新建订单</h2>
+        <p>订单会立即出现在列表顶部。</p>
+        <label class="dlg__f">客户<span class="field"><input id="fCust" type="text" placeholder="如：杭州云栖科技有限公司" /></span></label>
+        <label class="dlg__f">金额（元）<span class="field"><input id="fAmt" type="text" inputmode="decimal" placeholder="12800" class="mono" /></span></label>
+        <label class="dlg__f">渠道<span class="field"><select id="fChan"><option>官网</option><option>微信小程序</option><option>天猫</option><option>京东</option><option>线下门店</option></select></span></label>
+        <p class="dlg__err" id="fErr" role="alert"></p>
+        <div class="dlg__acts">
+          <button class="btn" type="button" data-close>取消</button>
+          <button class="btn btn--primary" type="button" id="fSave">保存订单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- input-otp -->
+    <div class="overlay" id="otpDlg" hidden>
+      <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="otpTitle" aria-describedby="otpDesc">
+        <h2 id="otpTitle">二次验证</h2>
+        <p id="otpDesc">输入验证器 App 中显示的 6 位验证码。</p>
+        <div class="otp" id="otp">
+          <input class="otp__in" id="otpIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false" aria-label="6 位验证码" aria-describedby="otpErr" />
+          <div class="otp__slots" aria-hidden="true">
+            <div class="otp__g"><span class="otp__s"></span><span class="otp__s"></span><span class="otp__s"></span></div>
+            <span class="otp__sep"></span>
+            <div class="otp__g"><span class="otp__s"></span><span class="otp__s"></span><span class="otp__s"></span></div>
+          </div>
+        </div>
+        <p class="dlg__err" id="otpErr" role="alert"></p>
+        <p class="otp__note">预览环境中 000000 会被视为错误验证码。</p>
+        <div class="dlg__acts">
+          <button class="btn" type="button" data-close>取消</button>
+          <button class="btn btn--primary" type="button" id="otpVerify" disabled>验证</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- v3 phase 2: 转化率 in-place expansion (4) -->
+    <div class="xp" id="convXp" hidden>
+      <div class="xp__scrim" data-xclose></div>
+      <div class="xp__panel" role="dialog" aria-modal="true" aria-labelledby="convXpT">
+        <div class="xp__body">
+          <header class="xp__head">
+            <div><p class="eyebrow">转化率 · 本期</p><h2 id="convXpT">转化漏斗</h2></div>
+            <button class="icon-btn" type="button" data-xclose aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+          </header>
+          <ol class="fun">
+            <li style="--v:1"><span class="fun__n">访问</span><b class="mono">12,480</b><span class="fun__r mono"></span><i aria-hidden="true"></i></li>
+            <li style="--v:.25"><span class="fun__n">加购</span><b class="mono">3,120</b><span class="fun__r mono">25.0%</span><i aria-hidden="true"></i></li>
+            <li style="--v:.1"><span class="fun__n">下单</span><b class="mono">1,248</b><span class="fun__r mono">40.0%</span><i aria-hidden="true"></i></li>
+            <li style="--v:.0853"><span class="fun__n">支付</span><b class="mono">1,064</b><span class="fun__r mono">85.3%</span><i aria-hidden="true"></i></li>
+          </ol>
+          <p class="xp__note">百分比为相对上一步的转化。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- v3 phase 2: 今日任务 spatial expansion (9) -->
+    <div class="xp xp--tasks" id="taskXp" hidden>
+      <div class="xp__scrim" data-xclose></div>
+      <div class="xp__panel xp__panel--wide" role="dialog" aria-modal="true" aria-labelledby="taskXpT">
+        <div class="xp__body">
+          <header class="xp__head" data-layer>
+            <div><p class="eyebrow" id="taskXpMeta">06-18 · 8 项 · 3 进行中</p><h2 id="taskXpT">今日任务</h2></div>
+            <button class="icon-btn" type="button" data-xclose aria-label="关闭"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+          </header>
+          <ul class="tx" id="taskXpList"></ul>
+          <div class="xp__acts" data-layer>
+            <button class="btn" type="button" data-xclose>关闭</button>
+            <button class="btn btn--primary" type="button" id="taskXpBoard">在看板中打开</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- sonner -->
+    <section class="toaster" aria-label="通知 Alt+T">
+      <ol id="toasts" aria-live="polite" aria-relevant="additions text"></ol>
+    </section>
+
+    <script src="v2.js"></script>
+    <script src="v2b.js"></script>
+    <script src="motion-v2.js"></script>
+    <script src="motion-v2b.js"></script>
+    <script src="v3a.js"></script>
+    <script src="v3b.js"></script>
+    <script src="v3c.js"></script>
+    <script src="v3d.js"></script>
+  </body>
+</html>
